@@ -67,7 +67,7 @@ main,footer{position:relative;z-index:1}
 #mk{position:absolute;right:-2px;translate:0 -50%;background:var(--yel);color:#04222a;padding:3px 8px;border-radius:3px;font-size:19px;font-weight:700;white-space:nowrap}
 @media(max-width:1000px){#gauge{display:none}#top nav{display:none}#top button{margin-left:auto}}
 </style>
-<header id="top"><b><a href="#upp">Sjávarverðir</a></b><nav aria-label="Kaflar"><a href="#vandinn">Vandinn</a><a href="#robotinn">Róbótinn</a><a href="#hermun">Hermun</a><a href="#alit">Álit</a><a href="#kerfid">Kerfið</a><a href="#lidid">Liðið</a></nav><button id="replay" type="button">Spila kynningu</button></header>
+<header id="top"><b><a href="#upp">Sjávarverðir</a></b><nav aria-label="Kaflar"><a href="#vandinn">Vandinn</a><a href="#robotinn">Róbótinn</a><a href="#hermun">Vaktin</a><a href="#alit">Álit</a><a href="#kerfid">Tengistöðin</a><a href="#lidid">Liðið</a></nav><button id="replay" type="button">Spila kynningu</button></header>
 <div id="gauge" aria-hidden="true"></div>
 
 <main id="upp">
@@ -154,31 +154,90 @@ ul{margin:0}
 </section>
 
 <style>
-#hermun{padding-block:clamp(90px,15vh,180px)}
-#hermun .hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding-right:calc(var(--g) + 40px);margin-bottom:clamp(28px,5vh,56px)}
-#hermun .hd p{color:var(--mute)}
-#sim{width:100%;height:clamp(400px,68vh,720px)}
-.ctl{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;padding-block:24px}
-.tg{display:flex;border:1.5px solid #4b7b84;border-radius:4px}
-.tg button{border:0;background:none;min-height:48px;padding:0 20px;font-weight:600;cursor:pointer;font-size:17px}
-.tg [aria-pressed=true]{background:var(--yel);color:var(--ink)}
-.ctl label{display:flex;align-items:center;gap:14px;font-weight:500}
-.ctl input{accent-color:var(--yel);width:180px;height:44px}
-#rs{background:none;border:0;border-bottom:1.5px solid;padding:0;min-height:36px;cursor:pointer;font-weight:500}
-.meters{display:flex;gap:clamp(24px,4vw,44px);margin-left:auto;padding-right:44px}
-.meters b{display:block;font:700 clamp(44px,4.6vw,72px)/.9 var(--cond);font-variant-numeric:tabular-nums;min-width:1.7em}
-.meters span{font-size:15px;color:var(--mute)}.meters div:nth-child(2) b{color:var(--waste)}.meters div:nth-child(3) b{color:var(--yel)}
+#hermun{padding-block:clamp(90px,15vh,180px) clamp(60px,9vh,110px)}
+#hermun .hd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding-right:calc(var(--g) + 40px);margin-bottom:clamp(28px,5vh,56px)}
+#hermun .hd p{color:#cfe3e3}
+#vs{position:relative;height:clamp(500px,calc(100svh - 148px),900px);background:#04303b url(img/leikur.jpg) 50%/cover;overflow:hidden;isolation:isolate}
+#g3{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .9s}#g3:active{cursor:grabbing}#vs.on #g3{opacity:1}
+#vs::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(3,26,33,.55),transparent 24%,transparent 80%,rgba(3,26,33,.6))}
+#vs>*{z-index:1}#vs>#g3{z-index:-1}
+.tag{position:absolute;left:0;top:0;width:52px;height:52px;margin:-52px 0 0 -26px;padding:0;border:0;background:none;cursor:pointer;visibility:hidden}
+.tag svg{position:absolute;inset:0;overflow:visible}.tag b{position:absolute;inset:0;display:grid;place-items:center;font:700 23px var(--cond)}
+.tag.f svg .d{fill:var(--yel)}.tag.f b{color:var(--ink)}
+.tag::after{content:"Senda upp";position:absolute;left:50%;top:-30px;translate:-50% 0;white-space:nowrap;background:var(--yel);color:var(--ink);font:600 16px var(--cond);padding:3px 9px;border-radius:3px;opacity:0}.tag.f::after{opacity:1}
+#life{position:absolute;left:var(--g);top:clamp(20px,4vh,40px);width:min(340px,58vw)}
+#life span{font-weight:500;font-size:17px}#life b{display:block;font:700 clamp(64px,8vw,124px)/.82 var(--cond);font-variant-numeric:tabular-nums;margin:6px 0 14px;transition:color .5s}
+.bar{height:6px;background:rgba(233,243,241,.22);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:currentColor;transform-origin:0 50%}
+#grip{display:flex;align-items:baseline;gap:10px;margin-top:12px;font-size:17px;font-weight:500}#grip b{font:700 clamp(28px,2.6vw,40px)/1 var(--cond)!important;margin:0!important}
+#say{position:absolute;left:50%;top:clamp(24px,5vh,50px);translate:-50% 0;text-align:center;font:600 clamp(26px,3vw,46px)/1 var(--cond);opacity:0;transition:opacity .4s;pointer-events:none;width:min(60vw,560px)}#say.on{opacity:1}
+#clk{position:absolute;inset:0 0 auto;height:5px;color:var(--yel)}#clk i{display:block;height:100%;background:currentColor;transform-origin:0 50%;transform:scaleX(0)}
+#go{position:absolute;left:var(--g);bottom:clamp(18px,3.4vh,34px);display:flex;align-items:center;gap:20px;max-width:min(620px,60vw)}
+.yb{border:0;background:var(--yel);color:var(--ink);min-height:56px;padding:0 26px;border-radius:4px;font:600 24px var(--cond);cursor:pointer;white-space:nowrap;flex:none}.yb:hover{background:#ffd04a}
+#go p{font-size:16px;line-height:1.4;max-width:34ch}
+#vw{position:absolute;right:calc(var(--g) + 44px);bottom:clamp(18px,3.4vh,34px);display:flex;gap:2px}
+#vw button{border:0;background:rgba(3,30,38,.62);min-height:48px;min-width:48px;padding:0 15px;font:600 19px var(--cond);cursor:pointer}#vw button:first-child{border-radius:4px 0 0 4px}#vw button:last-child{border-radius:0 4px 4px 0}#vw button:hover{background:#0d5260}#vw [aria-pressed=true],#vw [aria-pressed=true]:hover{background:var(--pale);color:var(--ink)}
+#res{position:absolute;inset:0;display:none;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px;background:rgba(3,26,33,.66)}#res.on{display:grid}
+#res h3{font-size:clamp(48px,8vw,120px);line-height:.92;max-width:11em}#res p{font-size:clamp(18px,1.6vw,22px);max-width:40ch}#res div{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.lb{border:1.5px solid currentColor;background:none;min-height:56px;padding:0 24px;border-radius:4px;font:600 24px var(--cond);cursor:pointer}
+#rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0 calc(var(--g) + 40px) 0 var(--g);background:#042a34}
+#rb3 li{list-style:none;padding:22px clamp(16px,2.4vw,38px) 24px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}#rb3 li+li{padding-left:clamp(16px,2.4vw,38px);border-left:1.5px solid #164852}
+#rb3 .n{font:700 58px/.8 var(--cond);grid-row:span 2}#rb3 h3{font-size:22px}#rb3 .s{font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rb3 button{grid-column:3;grid-row:1/3;border:1.5px solid #4b7b84;background:none;min-height:48px;padding:0 15px;border-radius:4px;font:600 18px var(--cond);cursor:pointer}#rb3 button:hover:enabled{border-color:var(--pale)}#rb3 button:disabled{opacity:.4;cursor:default}
+#rb3 li.f button{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+#rb3 dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;align-items:center;margin:10px 0 0;font-size:14px;color:var(--mute)}#rb3 dd{margin:0}.t1{color:var(--waste)}.t2{color:#7fd4cb}
+#ct{display:flex;flex-wrap:wrap;gap:20px clamp(24px,3.4vw,56px);align-items:end;padding-block:28px 10px;padding-right:calc(var(--g) + 40px)}
+#ct>label,#ct>div{display:grid;gap:4px;font-weight:500;font-size:16px}#ct label span{color:var(--mute);font-weight:400}
+#ct input[type=range]{accent-color:var(--yel);width:clamp(140px,14vw,220px);height:40px;margin:0}
+#ct :disabled{opacity:.45}
+.sg{display:flex;border:1.5px solid #4b7b84;border-radius:4px}.sg button{border:0;background:none;min-height:44px;min-width:46px;padding:0 14px;font:600 19px var(--cond);cursor:pointer}.sg [aria-pressed=true]{background:var(--yel);color:var(--ink)}
+#rs{background:none;border:0;border-bottom:1.5px solid;padding:0;min-height:44px;cursor:pointer;font-weight:500;margin-left:auto}
 .sm{font-size:15px;color:var(--mute)}
-@media(max-width:760px){#hermun .hd{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}.meters{margin:0;padding:0;width:100%;justify-content:space-between;gap:12px}}
+#nogl{display:none;position:absolute;left:var(--g);right:var(--g);bottom:28px;font-weight:500}
+#vs.no #life,#vs.no #go,#vs.no #vw{display:none}#vs.no #nogl{display:block}
+@media(max-width:1000px){#rb3{padding-right:var(--g)}#hermun .hd{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}#vw{right:var(--g)}
+#rb3 li{grid-template-columns:auto minmax(0,1fr)}#rb3 button{grid-column:1/-1;grid-row:auto;margin-top:10px;order:9}#rb3 .n{font-size:44px}}
+@media(max-width:760px){#vs{height:clamp(460px,calc(100svh - 232px),760px)}#go{left:var(--g);right:var(--g);max-width:none;bottom:78px;gap:14px}#go p{font-size:15px;line-height:1.3}.yb{padding:0 18px;font-size:21px}#vw{left:var(--g);right:var(--g);bottom:16px}#vw button{flex:1;padding:0 6px;min-width:44px;font-size:17px}
+#say{top:150px;width:90vw}#rb3 li{padding:16px 10px 18px 0;gap:2px 9px}#rb3 li+li{padding-left:10px}#rb3 h3{display:none}#rb3 .n{grid-row:auto;font-size:36px}#rb3 .s{font-size:13px;white-space:normal;line-height:1.25;min-height:2.5em}#rb3 dl{grid-template-columns:minmax(0,1fr);gap:2px;font-size:13px}#rb3 dd{margin-bottom:5px}#rb3 button{font-size:16px;padding:0 6px}
+#ct{padding-right:var(--g)}#ct>label{flex:1 1 40%}#ct input[type=range]{width:100%}#rs{margin-left:0}}
 </style>
 <section id="hermun" data-m="26" data-c="4,28,35">
-<div class="hd g"><h2 class="rv">Slökktu á þeim og sjáðu hvað gerist.</h2><p class="lead rv">Agnir falla úr kvínni og straumurinn ber þær til hliðar. Þú stjórnar bæði straumnum og Sjávarvörðunum.</p></div>
-<canvas id="sim" role="img" aria-label="Hermun: agnir falla úr sjókví og þrír róbótar grípa þær áður en þær ná botni"></canvas>
-<div class="ctl g">
-<div class="tg" role="group" aria-label="Sjávarverðir"><button id="on" aria-pressed="true">Með Sjávarvörðum</button><button id="off" aria-pressed="false">Án þeirra</button></div>
-<label for="cur">Straumur<input id="cur" type="range" min="0" max="10" value="4"></label><button id="rs">Byrja upp á nýtt</button>
-<div class="meters"><div><b id="mC">0</b><span>gripnar</span></div><div><b id="mB">0</b><span>á botninn</span></div><div><b id="mP">–</b><span>hlutfall gripið</span></div></div>
-</div><p class="g sm">Einföld skýringarhermun til að sýna hugmyndina, ekki mælingar.</p>
+<div class="hd g"><h2 class="rv">Taktu vaktina undir kvínni.</h2><p class="lead rv">Straumurinn breytist og safnhólfin fyllast. Sendu róbótana upp í tæmingu á réttum tíma og haltu botninum á lífi, eða stilltu allt sjálf hér fyrir neðan.</p></div>
+<div id="vs">
+<canvas id="g3" tabindex="0" role="img" aria-label="Þrívíddarhermun: úrgangur fellur úr sjókví í söfnunarnet og þrír Sjávarverðir taka við honum áður en hann nær botninum. Dragðu til að snúa."></canvas>
+<div id="life"><span>Líf á botninum</span><b>100%</b><div class="bar"><i></i></div><div id="grip">Gripið<b>–</b></div></div>
+<div id="clk"><i></i></div><div id="say" role="status"></div>
+<div id="go"><button class="yb" type="button">Byrja vaktina</button><p>80 sekúndur. Aðeins einn róbóti kemst upp í stöðina í einu.</p></div>
+<div id="vw" role="group" aria-label="Sjónarhorn"><button data-v="all" aria-pressed="true">Yfirlit</button><button data-v="r0" aria-pressed="false" aria-label="Fylgja róbóta 1">1</button><button data-v="r1" aria-pressed="false" aria-label="Fylgja róbóta 2">2</button><button data-v="r2" aria-pressed="false" aria-label="Fylgja róbóta 3">3</button><button data-v="bed" aria-pressed="false">Botninn</button></div>
+<p id="nogl">Hermunin þarf WebGL og það er ekki virkt í þessum vafra. Prófaðu að opna síðuna í öðrum vafra.</p>
+<div id="res"><h3></h3><p></p><div><button class="yb" type="button">Taka aðra vakt</button><button class="lb" type="button">Skoða að vild</button></div></div>
+</div>
+<ul id="rb3"></ul>
+<div id="ct" class="g">
+<label for="c1">Straumur<input id="c1" type="range" min="0" max="10" step=".1" value="4"></label>
+<label for="c2">Stefna straums<input id="c2" type="range" min="-180" max="180" value="0"></label>
+<label for="c3">Fóðrun<input id="c3" type="range" min="3" max="20" step=".1" value="10"></label>
+<div><span id="lb1">Söfnunarnet</span><div class="sg" id="nt" role="group" aria-labelledby="lb1"><button data-n="1" aria-pressed="true">Já</button><button data-n="0" aria-pressed="false">Nei</button></div></div>
+<div><span id="lb2">Sjávarverðir</span><div class="sg" id="nr" role="group" aria-labelledby="lb2"><button aria-pressed="false">0</button><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button></div></div>
+<button id="rs" type="button">Byrja upp á nýtt</button>
+</div>
+<p class="g sm">Einfölduð hermun til að sýna hugmyndina, ekki mælingar. Tíminn er mjög hraðaður: í sjónum tekur þetta mánuði og ár.</p>
+</section>
+
+<style>
+#net_{padding-block:clamp(40px,7vh,90px) clamp(50px,8vh,110px)}
+#net_ .tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,90px);align-items:end;padding-right:calc(var(--g) + 40px)}
+#net_ h2{font-size:clamp(42px,6vw,96px)}#net_ .tw p+p{margin-top:16px}#net_ .tw p{max-width:56ch}
+#rec{margin:clamp(56px,10vh,120px) calc(var(--g) + 40px) 0 var(--g)}#rec h3{margin-bottom:26px;max-width:22em}
+#rec .ln{height:clamp(74px,11vh,120px);border-radius:4px;overflow:hidden;background:#17120d}#rec svg{width:100%;height:100%}
+#rec ol{display:grid;grid-template-columns:12% 20% 34% minmax(0,1fr);margin:0;padding:0;list-style:none}#rec li{border-left:2px solid #4b7b84;padding:16px 14px 0 12px;font-size:16px;line-height:1.4;color:var(--mute)}#rec li b{display:block;font:600 clamp(24px,2.4vw,36px)/1 var(--cond);color:var(--pale);margin-bottom:6px}
+#net_ .sm{margin:34px calc(var(--g) + 40px) 0 var(--g);max-width:96ch}
+@media(max-width:860px){#net_ .tw{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}#rec,#net_ .sm{margin-right:var(--g)}#rec ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 0;padding-top:16px}#rec li{padding-top:0}}
+</style>
+<section id="net_" data-m="28" data-c="4,24,30">
+<div class="tw g"><h2 class="rv">Hvers vegna net undir kvínni?</h2><div class="rv"><p class="lead">Stór sjókví getur verið um 50 metrar í þvermál en op eins róbóta er aðeins lítið brot af því. Einir og sér næðu þrír róbótar bara hluta af því sem fellur.</p><p>Þess vegna hangir fínriðið söfnunarnet undir kvínni. Það leiðir úrganginn að þremur stútum og þar tekur einn Sjávarvörður við hverjum þeirra. Í Noregi hefur svipuð hugmynd, söfnunarnet undir venjulegri sjókví, náð um 60% af fasta úrganginum.</p></div></div>
+<div id="rec" class="rv"><h3>Róbótarnir laga ekki botninn sjálfir. Þeir stöðva álagið og þá byrjar hann að jafna sig.</h3><div class="ln"><svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Botninn breytist smám saman úr dökkum og líflausum í grænan og lifandi á um fimm árum"></svg></div>
+<ol><li><b>0–2 mán.</b>Álagið hættir.</li><li><b>2 mán.</b>Fyrstu batamerkin sjást.</li><li><b>6 mán.</b>Tegundirnar breytast marktækt.</li><li><b>2 til 5 ár</b>Mikill bati á tveimur árum, talinn nær fullur eftir um fimm þar sem álagið var mjög mikið.</li></ol></div>
+<p class="sm">Heimildir: <a href="https://www.fishfarmingexpert.com/article/net-pen-collection-system-trapped-60-of-sludge/" target="_blank" rel="noopener">Fish Farming Expert</a> um norska söfnunarbúnaðinn, <a href="https://www.pubmed.gov/26070958/" target="_blank" rel="noopener">Zhulay o.fl. 2015</a> um fyrstu mánuðina við tvær norskar laxeldisstöðvar og <a href="https://agris.fao.org/search/en/records/65df3f10b766d82b1800ce44" target="_blank" rel="noopener">Keeley o.fl. 2014</a> um átta ára vöktun undir laxeldi. Tölurnar eiga við þá staði og geta verið aðrar hér.</p>
 </section>
 
 <style>
@@ -202,22 +261,38 @@ ul{margin:0}
 <style>
 .rise{display:block;width:100%;height:clamp(50px,8vw,130px);margin-bottom:-1px}
 #kerfid{padding-block:clamp(40px,7vh,90px) clamp(90px,15vh,180px)}
-#kerfid .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(30px,5vw,90px);align-items:center;padding-right:calc(var(--g) + 40px)}
-#kerfid .hd p{margin-top:24px;max-width:38ch}
-#map{width:100%;height:auto;background:#0b4f5e;border-radius:4px}
-.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin:clamp(50px,9vh,110px) calc(var(--g) + 40px) 0 var(--g);padding:0;list-style:none}
-.dock li{border-top:3px solid var(--ink);padding-top:18px}.dock h3{margin-bottom:10px}.dock p{color:var(--mute)}
-@media(max-width:900px){#kerfid .hd,.dock{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}.dock{margin-right:var(--g);padding:0}}
+#kerfid .hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding-right:calc(var(--g) + 40px);margin-bottom:clamp(32px,6vh,70px)}
+#stod{position:relative;aspect-ratio:2/1;max-height:92vh;width:100%;overflow:hidden;background:#8fa7ae}
+#stod .z{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.3s cubic-bezier(.5,0,.15,1)}
+#stod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stod .p{position:absolute;width:64px;height:64px;margin:-32px;border:0;border-radius:50%;background:var(--yel);color:var(--ink);font:700 34px/1 var(--cond);cursor:pointer;display:grid;place-items:center;transition:scale .3s,opacity .4s;box-shadow:0 0 0 7px rgba(4,34,42,.42)}
+#stod .p:hover,#stod .p[aria-pressed=true]{scale:1.14}#stod.in .p{opacity:0;pointer-events:none}
+#bk{position:absolute;left:var(--g);bottom:clamp(18px,3vh,32px);border:0;min-height:48px;padding:0 20px;border-radius:4px;background:var(--ink);color:var(--pale);font:600 20px var(--cond);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}#stod.in #bk{opacity:1;visibility:visible}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin:0 calc(var(--g) + 40px) 0 var(--g);padding:0;list-style:none}
+.st li{padding-top:26px;border-top:6px solid transparent;margin-top:-6px;position:relative;transition:border-color .4s}.st li.on{border-color:var(--yel)}
+.st img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.st h3{display:flex;gap:14px;align-items:baseline;margin:20px 0 8px;font-size:clamp(32px,3.2vw,48px)}.st h3 i{font-style:normal;color:#0d7587}.st p{color:var(--mute);max-width:36ch}
+#plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:28px clamp(30px,4vw,70px);margin:clamp(80px,14vh,170px) calc(var(--g) + 40px) 0 var(--g);align-items:center}
+#plan .t{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 60px;align-items:end;margin-bottom:12px}#plan .t h3{font-size:clamp(38px,5vw,78px);line-height:.98}
+#map{width:100%;height:auto;background:#0b4f5e;border-radius:4px}#gan{width:100%;height:auto}
+#lg{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px;font-weight:500;margin:0;padding:0;list-style:none}#lg li{display:flex;align-items:center;gap:9px}#lg i{width:22px;height:14px;border-radius:2px}
+@media(max-width:1000px){#kerfid .hd,#plan,#plan .t{grid-template-columns:minmax(0,1fr)}#kerfid .hd{padding-right:var(--g)}.st,#plan{margin-right:var(--g)}#lg{grid-column:1}}
+@media(max-width:760px){#stod{aspect-ratio:3/2}#stod .p{width:48px;height:48px;margin:-24px;font-size:26px;box-shadow:0 0 0 5px rgba(4,34,42,.42)}.st{grid-template-columns:minmax(0,1fr);gap:26px}#gan .lb{display:none}}
 </style>
 <svg class="rise" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C200 10 420 20 640 62S1120 118 1440 40V120H0Z" fill="#8fb9bb" opacity=".45"/><path d="M0 92C240 40 460 50 700 84S1180 122 1440 66V120H0Z" fill="#e6edeb"/></svg>
 <section id="kerfid" class="lt" data-m="0" data-c="3,20,25">
-<div class="hd g"><div class="rv"><h2>Níu róbótar. Þrjár kvíar. Ein stöð.</h2><p class="lead">Þrír róbótar vinna undir hverri kví. Allir níu deila einni tengistöð sem stendur ofan sjávar, með þremur tengiplássum.</p></div>
-<svg id="map" class="rv" viewBox="0 0 760 520" role="img" aria-label="Skýringarmynd séð ofan frá: þrjár kvíar með þremur róbótum hver og ein tengistöð í miðjunni"></svg></div>
-<ul class="dock">
-<li class="rv"><h3>Snúa aftur</h3><p>Þegar safnhólfið fyllist eða rafhlaðan tæmist fer róbótinn upp að stöðinni.</p></li>
-<li class="rv"><h3>Tæma</h3><p>Föstu agnirnar fara í stærri, lokaðan geymslutank á stöðinni.</p></li>
-<li class="rv"><h3>Hlaða</h3><p>Í þurru, öruggu hólfi væri hægt að hlaða rafhlöðuna eða skipta um hana.</p></li>
-</ul>
+<div class="hd g"><h2 class="rv">Upp úr sjónum, tæmdur og hlaðinn.</h2><p class="lead rv">Tengistöðin stendur á þurru, ofan sjávar. Þar eru þrjú pláss, eitt fyrir hverja kví. Á myndinni eru þrír Sjávarverðir staddir á þremur mismunandi stigum.</p></div>
+<div id="stod"><div class="z"><img src="img/stod/all.jpg" alt="Tengistöðin á floti í firði: einn róbóti hangir í hífingu yfir sjónum, annar er tengdur við tæmingarslöngu og sá þriðji við hleðslu" width="2400" height="1200" loading="lazy">
+<button class="p" type="button" aria-pressed="false" aria-label="Skoða skref 1, hífa">1</button><button class="p" type="button" aria-pressed="false" aria-label="Skoða skref 2, tæma">2</button><button class="p" type="button" aria-pressed="false" aria-label="Skoða skref 3, hlaða">3</button></div>
+<button id="bk" type="button">Sjá alla stöðina</button></div>
+<ol class="st">
+<li><img src="img/stod/b1.jpg" alt="Sjávarvörður hífður upp úr sjónum" loading="lazy"><h3><i>1</i>Hífa</h3><p>Þegar safnhólfið fyllist eða rafhlaðan tæmist fer róbótinn að stöðinni og er hífður upp á þurrt.</p></li>
+<li><img src="img/stod/b2.jpg" alt="Gul slanga tengd við safnhólf róbótans" loading="lazy"><h3><i>2</i>Tæma</h3><p>Slanga tengist safnhólfinu og föstu agnirnar fara í stærri, lokaðan geymslutank á stöðinni.</p></li>
+<li><img src="img/stod/b3.jpg" alt="Róbóti í hleðslu á þurru plássi" loading="lazy"><h3><i>3</i>Hlaða</h3><p>Í þurru, öruggu plássi væri hægt að hlaða rafhlöðuna eða skipta um hana. Svo fer róbótinn aftur niður.</p></li>
+</ol>
+<div id="plan"><div class="t rv"><h3>Alltaf tveir að vinna undir hverri kví.</h3><p class="lead">Níu róbótar skiptast á. Þegar einn fer upp halda hinir tveir áfram og taka við úrganginum á meðan.</p></div>
+<svg id="map" class="rv" viewBox="0 0 760 520" role="img" aria-label="Séð ofan frá: þrjár kvíar með þremur róbótum hver og ein tengistöð í miðjunni"></svg>
+<svg id="gan" class="rv" viewBox="0 0 760 520" role="img" aria-label="Vaktaplan: hver róbóti er tvo þriðju hluta tímans í sjónum og einn þriðja í stöðinni"></svg>
+<ul id="lg"><li><i style="background:#0d7587"></i>Að vinna í sjónum</li><li><i style="background:#f6b912"></i>Hífa</li><li><i style="background:#b9773b"></i>Tæma</li><li><i style="background:#46b7a4"></i>Hlaða</li></ul></div>
 </section>
 
 <style>
@@ -279,22 +354,31 @@ $('#names').innerHTML=["Auguste","Baldur","Börkur","Dagur","Haukur","Ingunn","K
 $('#q').innerHTML=$('#q').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 $$('.rv').forEach(e=>io.observe(e));
-// kerfið, séð ofan frá
-{const K=[[150,140],[610,140],[380,410]],S=[380,190];let s='';
+// tengistöðin
+{const PN=[[29.5,42],[47.2,42],[70,42]],Z=[[1.9,25,66],[2,48,52],[2,68,52]],sd=$('#stod'),z=sd.querySelector('.z'),ps=[...sd.querySelectorAll('.p')],li=$$('.st li'),mob=matchMedia('(max-width:760px)');let cur=-1;
+const pos=()=>ps.forEach((p,i)=>{const r=sd.clientWidth/sd.clientHeight/2,x=50+(PN[i][0]-50)/Math.min(1,r),y=50+(PN[i][1]-50)*Math.max(1,r);p.style.left=x+'%';p.style.top=y+'%'});
+const sel=i=>{cur=cur===i?-1:i;sd.classList.toggle('in',cur>=0);ps.forEach((p,k)=>p.setAttribute('aria-pressed',k===cur));li.forEach((l,k)=>l.classList.toggle('on',k===cur));if(cur<0){z.style.transform='';return}const[s,x,y]=Z[cur],r=sd.clientWidth/sd.clientHeight/2,X=50+(x-50)/Math.min(1,r),l=v=>cl(50-v*s,100-100*s,0);z.style.transform=`translate(${l(X)}%,${l(y)}%) scale(${s})`};
+ps.forEach((p,i)=>p.addEventListener('click',()=>sel(i)));$('#bk').addEventListener('click',()=>sel(cur));new ResizeObserver(pos).observe(sd);pos()}
+// kerfið, séð ofan frá, og vaktaplanið
+{const K=[[150,140],[610,140],[380,410]],S=[380,190],P=36,SL=P/3,SB=SL/3,CO=['#f6b912','#b9773b','#46b7a4'];let s='';
 for(const[x,y]of K)s+=`<path d="M${x} ${y}L${S}" stroke="#f6b912" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>`;
 K.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="98" fill="#0d6474" stroke="#04222a" stroke-width="11"/><circle cx="${x}" cy="${y}" r="98" fill="none" stroke="#e6edeb" stroke-width="2"/><g stroke="#e6edeb" stroke-opacity=".16">`;
-for(let k=-80;k<=80;k+=20){const h=Math.sqrt(92*92-k*k);s+=`<path d="M${x+k} ${y-h}V${y+h}M${x-h} ${y+k}H${x+h}"/>`}
-s+='</g>';for(let k=0;k<3;k++)s+=`<g class="rb" data-k="${i},${k}"><rect x="-19" y="-9" width="31" height="18" rx="4" fill="#0a171b"/><path d="M-19-9l-9-4v26l9-4z" fill="#2b3a3f"/><path d="M-17-9h4v18h-4zM5-9h4v18H5z" fill="#f6b912"/><rect x="12" y="-14" width="7" height="10" rx="2" fill="#0a171b"/><rect x="12" y="4" width="7" height="10" rx="2" fill="#0a171b"/></g>`;
-s+=`<text x="${x}" y="${y+(i==2?-112:128)}" text-anchor="middle" fill="#e6edeb" font-family="BC,sans-serif" font-weight="600" font-size="22" ${i==2?'visibility="hidden"':''}>Kví ${i+1}</text>`});
-s+=`<text x="500" y="418" fill="#e6edeb" font-family="BC,sans-serif" font-weight="600" font-size="22">Kví 3</text><rect x="${S[0]-66}" y="${S[1]-52}" width="132" height="84" rx="5" fill="#e6edeb"/>`;
-[-40,0,40].forEach(d=>s+=`<rect x="${S[0]+d-16}" y="${S[1]-6}" width="32" height="28" rx="3" fill="#f6b912"/>`);
-s+=`<text x="${S[0]}" y="${S[1]-20}" text-anchor="middle" fill="#04222a" font-family="BC,sans-serif" font-weight="700" font-size="23">Tengistöð</text>`;
-$('#map').innerHTML=s;
-const rb=$$('.rb');let on=still;new IntersectionObserver(e=>on=e[0].isIntersecting).observe($('#map'));
-const put=t=>rb.forEach(e=>{const[i,k]=e.dataset.k.split(',').map(Number),[x,y]=K[i],a=t*.22+k*2.094+i,wx=x+Math.cos(a)*56,wy=y+Math.sin(a)*56;
- const cyc=(t+(i*3+k)*7)%63,go=cyc<9?ss(cyc<3?cyc/3:cyc>6?(9-cyc)/3:1):0,sx=S[0]-40+k*40,sy=S[1]+46;
- let ang=a+Math.PI/2+Math.PI;if(cyc<9)ang=cyc<6?Math.atan2(wy-sy,wx-sx):Math.atan2(sy-wy,sx-wx);
- e.setAttribute('transform',`translate(${wx+(sx-wx)*go} ${wy+(sy-wy)*go}) rotate(${ang*57.3})`)});
+for(let k=-80;k<=80;k+=20){const h=Math.sqrt(92*92-k*k);s+=`<path d="M${x+k} ${y-h}V${y+h}M${x-h} ${y+k}H${x+h}"/>`}s+='</g>'});
+s+=`<rect x="${S[0]-74}" y="${S[1]-56}" width="148" height="92" rx="5" fill="#e6edeb"/>`;[-46,0,46].forEach((d,i)=>s+=`<rect class="by" x="${S[0]+d-20}" y="${S[1]-10}" width="40" height="38" rx="3" fill="#b8c8c7"/>`);
+s+=`<text x="${S[0]}" y="${S[1]-23}" text-anchor="middle" fill="#04222a" font-family="BC,sans-serif" font-weight="700" font-size="25">Tengistöð</text>`;
+K.forEach(([x,y],i)=>{for(let k=0;k<3;k++)s+=`<g class="rb" data-k="${i},${k}"><g class="q"><rect x="-19" y="-10" width="31" height="20" rx="4" fill="#0a171b"/><path d="M-19-10l-9-4v28l9-4z" fill="#2b3a3f"/><path d="M-17-10h4v20h-4zM5-10h4v20H5z" fill="#f6b912"/><rect x="12" y="-14" width="7" height="10" rx="2" fill="#0a171b"/><rect x="12" y="4" width="7" height="10" rx="2" fill="#0a171b"/></g><text y="6" x="-4" text-anchor="middle" fill="#fff" font-family="BC,sans-serif" font-weight="700" font-size="18">${i*3+k+1}</text></g>`;
+s+=`<text x="${i==2?500:x}" y="${i==2?418:y+128}" text-anchor="${i==2?'start':'middle'}" fill="#e6edeb" font-family="BC,sans-serif" font-weight="600" font-size="24">Kví ${i+1}</text>`});$('#map').innerHTML=s;
+// planið
+const X0=112,W=640,H=46,Y=i=>14+Math.floor(i/3)*24+i*H+H/2,off=(i,k)=>(k*SL+i*SB)%P;let g='';
+for(let i=0;i<3;i++){g+=`<text x="0" y="${Y(i*3+1)+8}" font-family="BC,sans-serif" font-weight="600" font-size="26" fill="#04222a">Kví ${i+1}</text>`;for(let k=0;k<3;k++){const y=Y(i*3+k);g+=`<text x="${X0-16}" y="${y+7}" text-anchor="end" font-family="BC,sans-serif" font-weight="700" font-size="21" fill="#48646a">${i*3+k+1}</text><path d="M${X0} ${y}H${X0+W}" stroke="#0d7587" stroke-width="9"/>`;
+for(let j=0;j<3;j++){let a=(off(i,k)+j*SB)%P,x=X0+a/P*W,w=SB/P*W;g+=`<rect x="${x-3}" y="${y-19}" width="${w+6}" height="38" fill="#e6edeb"/><g class="bl" data-a="${a}"><rect x="${x+1}" y="${y-17}" width="${w-2}" height="34" rx="3" fill="${CO[j]}"/><text class="lb" x="${x+w/2}" y="${y+7}" text-anchor="middle" font-family="BC,sans-serif" font-weight="600" font-size="20" fill="#04222a">${['Hífa','Tæma','Hlaða'][j]}</text></g>`}}}
+g+=`<g id="ph"><path d="M0 2V494" stroke="#04222a" stroke-width="3"/><path d="M-9 0H9L0 13Z" fill="#04222a"/><text y="514" text-anchor="middle" font-family="BC,sans-serif" font-weight="600" font-size="20" fill="#04222a">Núna</text></g>`;$('#gan').innerHTML=g;
+const rb=$$('.rb'),bl=$$('.bl'),by=$$('.by'),ph=$('#ph');let on=still;new IntersectionObserver(e=>on=e[0].isIntersecting).observe($('#plan'));
+const put=T=>{const t=T%P;ph.setAttribute('transform',`translate(${X0+t/P*W} 0)`);bl.forEach(b=>{const a=+b.dataset.a;b.firstChild.setAttribute('fill-opacity',t>=a&&t<a+SB?1:.42)});
+rb.forEach(e=>{const[i,k]=e.dataset.k.split(',').map(Number),[x,y]=K[i],a=T*.16+k*2.094+i,wx=x+Math.cos(a)*56,wy=y+Math.sin(a)*56,c=(t-off(i,k)+P)%P,TR=1.7,sx=S[0]-46+i*46,sy=S[1]+9;
+ const go=c<SL?1:c<SL+TR?1-ss((c-SL)/TR):c>P-TR?ss((c-P+TR)/TR):0;if(c<SL)by[i].setAttribute('fill',CO[Math.floor(c/SB)]);
+ let g=a+Math.PI/2+Math.PI;if(c>P-TR)g=Math.atan2(wy-sy,wx-sx);else if(c<SL)g=Math.PI/2;else if(c<SL+TR)g=Math.atan2(sy-wy,sx-wx);
+ e.setAttribute('transform',`translate(${(wx+(sx-wx)*go).toFixed(1)} ${(wy+(sy-wy)*go).toFixed(1)}) scale(${(1.3-.3*go).toFixed(2)})`);e.firstChild.setAttribute('transform',`rotate(${(g*57.3).toFixed(1)})`)})};
 put(4);if(!still){const L=n=>{if(on)put(n/1000);requestAnimationFrame(L)};requestAnimationFrame(L)}}
 // dýptarmælir
 const G=$('#gauge');{let s='';for(let m=0;m<=30;m++)s+=`<i class="${m%5?'':'m'}" style="top:${m/30*100}%"></i>`+(m%10?'':`<u style="top:${m/30*100}%">${m}</u>`);G.innerHTML=s+'<div id="mk">0 m</div>'}
@@ -359,74 +443,44 @@ function scroll(){const vh=innerHeight,mid=vh*.55;let i=0;const R=secs.map(s=>s.
  const gm=R.findIndex(r=>r.top<=vh/2&&r.bottom>vh/2);G.style.color=gm>=0&&secs[gm].lt?'#04222a':'#e9f3f1';G.style.opacity=secs[i].e.id==='end'||scrollY<vh*.35?0:1;
  const y=scrollY;if(Math.abs(y-lastY)>3)top_.classList.toggle('up',y>lastY&&y>vh*.5);top_.classList.toggle('bg',y>vh*.8);
  const qr=$('#q').getBoundingClientRect(),qp=still?1:cl((vh*.86-qr.top)/(vh*.62));qs.forEach((e,k)=>e.classList.toggle('on',qp>k/qs.length))}
-function tick(n){const t=n/1000;if($('#intro').style.display==='none'||n%2<1){scroll();water(t);robot(n);snow(t);lastY=scrollY}requestAnimationFrame(tick)}
+function tick(n){const t=n/1000;scroll();water(t);robot(n);snow(t);lastY=scrollY;requestAnimationFrame(tick)}
 load();if(still){const f=()=>{scroll();water(0);robot(0);lastY=scrollY};addEventListener('scroll',f);addEventListener('resize',f);setInterval(f,1500);f()}else requestAnimationFrame(tick);
-{
-const spr=new Image;spr.src='img/r/litill.webp';
-// hermun
-const cv=document.getElementById('sim'),c=cv.getContext('2d');let W,H;
-const sz=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0)};
-const sro=new ResizeObserver(sz);sro.observe(cv);sz();
-let robotsOn=true,P=[],caught=0,bottom=0,bed=new Array(60).fill(0),t=0,simOn=false;
-const bots=[0,1,2].map(i=>({x:.3+i*.2,y:.66,tx:.5,zone:i}));
-const cur=document.getElementById('cur');
-const mC=document.getElementById('mC'),mB=document.getElementById('mB'),mP=document.getElementById('mP');
-function reset(){P=[];caught=0;bottom=0;bed.fill(0);upd()}
-function upd(){mC.textContent=caught;mB.textContent=bottom;const n=caught+bottom;mP.textContent=n?Math.round(caught/n*100)+'%':'–'}
-const setOn=v=>{robotsOn=v;document.getElementById('on').setAttribute('aria-pressed',v);document.getElementById('off').setAttribute('aria-pressed',!v);reset()};
-document.getElementById('on').addEventListener('click',()=>setOn(true));
-document.getElementById('off').addEventListener('click',()=>setOn(false));
-document.getElementById('rs').addEventListener('click',reset);
-new IntersectionObserver(e=>simOn=e[0].isIntersecting).observe(cv);
-const BW=()=>Math.max(92,Math.min(190,W*.125));
-const cageX=.3,cageW=.22,surf=.12,netB=.4,bedY=.9;
-function step(){
- t++;const k=cur.value/10;
- if(t%3==0)P.push({x:cageX-cageW/2+.03+Math.random()*(cageW-.06),y:netB,vy:.0016+Math.random()*.0012,s:1.8+Math.random()*2.6});
- for(const p of P){p.y+=p.vy;p.x+=k*.0026*(1+(p.y-netB)*1.5)+Math.sin(t*.03+p.s*9)*.0004}
- if(robotsOn){
-  for(const b of bots){
-   let best=null,bd=1e9;
-   for(const p of P){if(p.y>b.y+.04||p.x<0||p.x>1)continue;const z=Math.min(2,Math.floor(p.x*3/1.05));const d=Math.abs(p.x-b.x)+(b.y-p.y)*.6+(z==b.zone?0:.25);if(d<bd){bd=d;best=p}}
-   b.tx=best?best.x:.25+b.zone*.25;const ty=best?Math.min(.74,Math.max(.56,best.y+.06)):.66;
-   b.x+=Math.max(-.004,Math.min(.004,b.tx-b.x));b.y+=Math.max(-.002,Math.min(.002,ty-b.y));
-   for(const p of P){if(!p.d&&Math.abs((p.x-b.x)*W)<BW()*.42&&Math.abs((p.y-b.y)*H)<BW()*.15){p.d=1;caught++}}
-  }
- }
- for(const p of P){if(!p.d&&p.y>=bedY){p.d=1;if(p.x>=0&&p.x<1){bottom++;bed[Math.floor(p.x*bed.length)]+=1}}}
- P=P.filter(p=>!p.d&&p.x<1.05);
- if(t%10==0)upd();
-}
-function draw(){
- const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17788a');g.addColorStop(.5,'#0a4654');g.addColorStop(1,'#041c23');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle='#c5d6d7';c.fillRect(0,0,W,surf*H);c.fillStyle='rgba(255,255,255,.08)';c.fillRect(0,0,W,surf*H*.5);
- // geislar
- c.fillStyle='rgba(255,255,255,.035)';for(let i=0;i<5;i++){const x=(i*.23+.05)*W;c.beginPath();c.moveTo(x,surf*H);c.lineTo(x+40,surf*H);c.lineTo(x+140,H*.8);c.lineTo(x+60,H*.8);c.fill()}
- // straumörvar
- const k=cur.value/10;if(k>0){c.strokeStyle='rgba(159,227,227,.25)';c.lineWidth=2;for(let i=0;i<4;i++){const y=(.25+i*.16)*H,x=((t*k*1.5+i*130)%(W+120))-60;c.beginPath();c.moveTo(x,y);c.lineTo(x+40,y);c.lineTo(x+32,y-6);c.moveTo(x+40,y);c.lineTo(x+32,y+6);c.stroke()}}
- // kví
- const l=(cageX-cageW/2)*W,r=(cageX+cageW/2)*W;
- c.strokeStyle='rgba(232,240,243,.55)';c.lineWidth=1;
- for(let i=0;i<=8;i++){const x=l+(r-l)*i/8;c.beginPath();c.moveTo(x,surf*H);c.lineTo(l+(r-l)*(.15+.7*i/8),netB*H);c.stroke()}
- for(let j=1;j<=4;j++){const y=surf*H+(netB-surf)*H*j/4,f=j/4*.15;c.beginPath();c.moveTo(l+(r-l)*f,y);c.lineTo(r-(r-l)*f,y);c.stroke()}
- c.fillStyle='#04222a';c.fillRect(l-8,surf*H-6,r-l+16,9);c.fillStyle='#f6b912';c.fillRect(l-14,surf*H-9,10,10);c.fillRect(r+4,surf*H-9,10,10);
- // fiskar
- c.fillStyle='rgba(200,220,228,.55)';for(let i=0;i<7;i++){const fx_=l+(r-l)*(.22+.56*(((i*.37+t*.0015*(i%2?1:-1))%1+1)%1)),fy=(surf+.06+(i%4)*.055)*H;c.beginPath();c.ellipse(fx_,fy,9,3.5,0,0,7);c.fill()}
- // botn
- c.fillStyle='#2e281d';c.fillRect(0,bedY*H,W,H);
- const bw=W/bed.length;c.fillStyle='#9a6a38';
- for(let i=0;i<bed.length;i++){const h=Math.min(H*.18,bed[i]*1.1);c.fillRect(i*bw,bedY*H-h,bw+1,h)}
- c.fillStyle='#4c402c';c.fillRect(0,bedY*H,W,3);
- // agnir
- c.fillStyle='#dca566';for(const p of P){c.beginPath();c.arc(p.x*W,p.y*H,p.s,0,7);c.fill()}
- // róbótar
- if(robotsOn&&spr.complete&&spr.naturalWidth)for(const b of bots){const w=BW(),x=b.x*W,y=b.y*H;b.dir=b.dir||-1;if(Math.abs(b.tx-b.x)>.02)b.dir=b.tx<b.x?-1:1;b.sc=(b.sc??b.dir)+(b.dir-(b.sc??b.dir))*.12;
-  c.save();c.translate(x,y+Math.sin(t*.04+b.zone)*3);c.scale(-b.sc||.01,1);c.drawImage(spr,-w/2,-w*.25,w,w/2);c.restore()}
- c.fillStyle='rgba(232,240,243,.8)';c.font='600 19px BC,sans-serif';c.fillText('Hafsbotn',Math.max(18,W*.04),bedY*H+(1-bedY)*H*.62);c.fillStyle='#04222a';c.fillText('Sjókví',l,surf*H-20);
-}
-function loop(){if(simOn||!P.length){step();draw()}if(!still)requestAnimationFrame(loop)}
-if(still){for(let i=0;i<500;i++)step();draw();upd()}else loop();
-
+// vaktin: þrívíddarhermunin
+{const vs=$('#vs'),NM=['Róbóti 1','Róbóti 2','Róbóti 3'];
+$('#rb3').innerHTML=NM.map((n,i)=>`<li><span class="n">${i+1}</span><h3>Sjávarvörður ${i+1}</h3><span class="s">Að safna</span><button type="button" data-i="${i}" aria-label="Senda Sjávarvörð ${i+1} upp">Senda upp</button><dl><dt>Safnhólf</dt><dd><div class="bar t1"><i></i></div></dd><dt>Rafhlaða</dt><dd><div class="bar t2"><i></i></div></dd></dl></li>`).join('');
+const tg=NM.map((n,i)=>{const b=document.createElement('button');b.className='tag';b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.innerHTML=`<svg viewBox="0 0 52 52"><circle class="d" cx="26" cy="26" r="18" fill="#04222a" fill-opacity=".82"/><circle cx="26" cy="26" r="21" fill="none" stroke="#e9f3f1" stroke-opacity=".3" stroke-width="4"/><circle class="r" cx="26" cy="26" r="21" fill="none" stroke="#f6b912" stroke-width="4" stroke-dasharray="0 200" transform="rotate(-90 26 26)"/><path d="M26 47v13" stroke="#e9f3f1" stroke-opacity=".7" stroke-width="2"/></svg><b>${i+1}</b>`;vs.append(b);return{b,r:b.querySelector('.r')}});
+const li=$$('#rb3 li').map(e=>({e,s:e.querySelector('.s'),b:e.querySelector('button'),t:e.querySelector('.t1 i'),k:e.querySelector('.t2 i')}));
+const L=$('#life b'),LB=$('#life i'),GR=$('#grip b'),say=$('#say'),clk=$('#clk i'),res=$('#res'),c1=$('#c1'),c2=$('#c2'),c3=$('#c3'),inp=[c1,c2,c3,...$$('#nt button'),...$$('#nr button')];
+let G3=null,want=null,sT,n=0;const set=(e,v)=>{if(e.textContent!==v)e.textContent=v};
+const col=h=>h>.75?'#bfe8a8':h>.45?'#f6cf6a':'#f0a06a';
+const ui={view(v){$$('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
+ say(t){say.textContent=t;say.classList.add('on');clearTimeout(sT);sT=setTimeout(()=>say.classList.remove('on'),3600)},
+ end(r){const c=Math.round(r.c*100),h=Math.round(r.h*100);res.querySelector('h3').textContent=h>=80?'Botninn lifir!':h>=50?'Þetta slapp, en varla.':'Botninn þoldi þetta ekki.';res.querySelector('p').textContent=`Þú greipst ${c}% af úrganginum og ${h}% af lífinu á botninum er eftir. `+(h>=80?'Vel staðin vakt.':'Prófaðu að senda róbótana upp aðeins fyrr, einn í einu.');res.classList.add('on');mode(false);res.querySelector('button').focus({preventScroll:true})},
+ tick(S,R,T,K){T.forEach((p,i)=>{const b=tg[i].b,r=R[i],f=r.tank/K.TANK;b.style.visibility=p.show?'visible':'hidden';if(p.show)b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;tg[i].r.setAttribute('stroke-dasharray',`${(f*132).toFixed(1)} 200`);b.classList.toggle('f',!!S.game&&r.st==='work'&&r.on&&f>.72)});
+  if(n++%6)return;const h=Math.round(S.health*100),N=S.caught+S.lost;set(L,h+'%');L.style.color=LB.parentNode.style.color=col(S.health);LB.style.transform=`scaleX(${S.health})`;set(GR,N>20?Math.round(S.caught/N*100)+'%':'–');clk.style.transform=`scaleX(${S.game?1-S.game.t/S.game.L:0})`;
+  const bz=R.some(r=>r.st==='up'||r.st==='dock');R.forEach((r,i)=>{const f=r.tank/K.TANK,q=li[i];q.t.style.transform=`scaleX(${f})`;q.k.style.transform=`scaleX(${r.bat})`;set(q.s,!r.on&&r.st==='work'?'Í bið':r.st==='up'?'Á leið upp':r.st==='dock'?'Tæmdur og hlaðinn':r.st==='down'?'Á leið niður':r.q?'Bíður eftir plássi':f>.98?'Hólfið er fullt!':S.net?'Að safna':'Eltir agnir');q.b.disabled=!r.on||r.st!=='work'||r.q||(bz&&!!S.game&&f<.3);q.e.classList.toggle('f',r.on&&r.st==='work'&&f>.72)});
+  if(S.game){c1.value=S.cur*10;c2.value=((S.dir*57.3+180)%360+360)%360-180;c3.value=S.feed*10}}};
+const seg=(id,i)=>$$(id+' button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const mode=g=>{inp.forEach(e=>e.disabled=g);$('#go').style.display=g?'none':'';if(g){res.classList.remove('on');seg('#nt',0);seg('#nr',3)}};
+const go=()=>{if(!G3)return;G3.start();mode(true);vs.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+const free=()=>{res.classList.remove('on');if(G3){G3.stop();mode(false)}};
+const push=()=>{if(!G3)return;G3.S.cur=c1.value/10;G3.S.dir=c2.value/57.3;G3.S.feed=c3.value/10};
+[c1,c2,c3].forEach(e=>e.addEventListener('input',push));
+$$('#nt button').forEach((b,i)=>b.addEventListener('click',()=>{if(G3)G3.S.net=!i;seg('#nt',i)}));
+$$('#nr button').forEach((b,i)=>b.addEventListener('click',()=>{if(G3)G3.S.n=i;seg('#nr',i)}));
+$$('#vw button').forEach(b=>b.addEventListener('click',()=>G3&&G3.setView(b.dataset.v)));
+tg.forEach((q,i)=>q.b.addEventListener('click',()=>G3&&G3.send(i)));li.forEach((q,i)=>q.b.addEventListener('click',()=>G3&&G3.send(i)));
+$('#go button').addEventListener('click',go);res.querySelector('.yb').addEventListener('click',go);res.querySelector('.lb').addEventListener('click',()=>{free();if(G3){G3.reset();c1.value=4;c2.value=0;c3.value=10;push()}});
+$('#rs').addEventListener('click',()=>{if(!G3)return;free();G3.reset();push()});
+const js=s=>new Promise((a,b)=>{const e=document.createElement('script');e.src=s;e.onload=a;e.onerror=b;document.head.append(e)});
+let started=0;const boot=async()=>{if(started++)return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await js('leikur/three.min.js');await Promise.all([js('leikur/GLTFLoader.js'),js('leikur/robot.js')]);await js('leikur/leikur.js');G3=window.__g3=Vaktin($('#g3'),ui);const w=()=>G3.ready?vs.classList.add('on'):setTimeout(w,60);w()}catch(e){vs.classList.add('no')}};
+const bio=new IntersectionObserver(e=>{if(e[0].isIntersecting){bio.disconnect();boot()}},{rootMargin:'1400px'});bio.observe(vs);
+// botninn jafnar sig
+{let s='<defs><linearGradient id="rg"><stop offset="0" stop-color="#1b140d"/><stop offset=".12" stop-color="#2a1e13"/><stop offset=".35" stop-color="#4f4230"/><stop offset=".7" stop-color="#8a7c5c"/><stop offset="1" stop-color="#a99a72"/></linearGradient><linearGradient id="rw"><stop offset="0" stop-color="#062a33"/><stop offset="1" stop-color="#11677a"/></linearGradient></defs><rect width="1200" height="110" fill="url(#rw)"/>';let q=5;const r=()=>(q=q*16807%2147483647)/2147483647;s+='<path d="M0 84'+[...Array(25)].map((_,i)=>`L${i*50} ${(82+r()*7).toFixed(1)}`).join('')+'V110H0Z" fill="url(#rg)"/>';
+for(let i=0;i<16;i++){const x=r()*300;s+=`<ellipse cx="${x.toFixed(0)}" cy="${(92+r()*12).toFixed(0)}" rx="${(8+r()*22).toFixed(0)}" ry="${(2+r()*3).toFixed(1)}" fill="#c9cdbf" opacity="${(.5*(1-x/320)).toFixed(2)}"/>`}
+for(let i=0;i<230;i++){const x=120+1080*Math.pow(r(),.62),k=cl((x-120)/900),h=(7+62*k*k*(.45+.55*r()))*(.6+.4*r()),y=88+r()*12,b=(r()-.5)*h*.55,w=1+2.6*k,c=r()<.22?['#a8323c','#b9552f','#7c2a55'][i%3]:['#4f6b22','#6f7a24','#3d5a2a','#86782a'][i%4];s+=`<path d="M${(x-w).toFixed(1)} ${y.toFixed(1)}Q${(x+b*.2).toFixed(1)} ${(y-h*.6).toFixed(1)} ${(x+b).toFixed(1)} ${(y-h).toFixed(1)}Q${(x+b*.4+w).toFixed(1)} ${(y-h*.5).toFixed(1)} ${(x+w).toFixed(1)} ${y.toFixed(1)}Z" fill="${c}" opacity="${(.45+.55*k).toFixed(2)}"/>`}
+for(let i=0;i<9;i++){const x=560+i*72+r()*30,y=26+r()*34,z=.5+r()*.6;s+=`<path class="fi" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(i%2?z:-z).toFixed(2)} ${z.toFixed(2)})" d="M0 0Q9-6 20 0L26-5V5L20 0Q9 6 0 0Z" fill="#cfe6e2" opacity="${(.2+.07*i).toFixed(2)}"/>`}
+$('#rec svg').innerHTML=s;const m=matchMedia('(max-width:860px)'),f=()=>{$('#rec svg').setAttribute('preserveAspectRatio',m.matches?'none':'xMidYMax slice');$$('.fi').forEach(e=>e.style.display=m.matches?'none':'')};m.addEventListener('change',f);f()}
 }
 }
 </script>
