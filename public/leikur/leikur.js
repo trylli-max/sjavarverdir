@@ -148,8 +148,8 @@ function start(){reset();S.n=3;S.net=true;S.game={t:0,L:80,e:-1};rob.forEach((r,
 function game(dt){const g=S.game;g.t+=dt;let k=0;EV.forEach((e,i)=>{if(g.t>=e[0])k=i});if(k!==g.e){g.e=k;ui.say&&ui.say(EV[k][1])}const e=EV[k],m=1-Math.exp(-dt*.7);S.cur=mix(S.cur,e[2],m);S.feed=mix(S.feed,e[3],m);S.dir+=Math.atan2(Math.sin(e[4]-S.dir),Math.cos(e[4]-S.dir))*m;if(g.t>=g.L){const r={c:S.caught/Math.max(1,S.caught+S.lost),h:S.health};S.game=null;run=false;ui.end&&ui.end(r)}}
 function reset(){run=true;PT.length=0;dep.fill(0);S.caught=S.lost=0;plants.forEach(p=>p.v=1);rob.forEach((r,i)=>{r.st='work';r.p.copy(HOME[i].p);r.yaw=HOME[i].yaw;r.buf=0;r.q=0;r.tank=[90,190,20][i];r.bat=[.8,.62,.95][i]});health()}
 health();
-let vis=true,last=0,run=true;new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'80px'}).observe(cv);
-function tick(n){requestAnimationFrame(tick);if(!vis||!ready||document.hidden){last=n;return}const dt=Math.min(.05,(n-last)/1000);last=n;frame(dt)}
+let vis=true,last=0,run=true,em=16,fc=0;new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'80px'}).observe(cv);
+function tick(n){requestAnimationFrame(tick);if(!vis||!ready||document.hidden){last=n;return}const ms=n-last,dt=Math.min(.05,ms/1000);last=n;frame(dt);if(ms<400){em+=(ms-em)*.03;if(++fc>90&&em>27&&ren.getPixelRatio()>.8){fc=0;em=16;ren.setPixelRatio(Math.max(.75,ren.getPixelRatio()*.78));size()}}}
 function frame(dt){if(run){if(S.game)game(dt);step(dt);hT+=dt;if(hT>.2){hT=0;health()}}camera(dt);draw(dt);ui.tick&&ui.tick(S,rob,tags(),{TANK,CAP})}
 if(!window.__manual)requestAnimationFrame(tick);
 return{S,rob,send,start,step(dt){if(!run)return;if(S.game)game(dt);step(dt);hT+=dt;if(hT>.2){hT=0;health()}camera(dt)},reset,setView,frame,get ready(){return ready},stop(){S.game=null}}};
