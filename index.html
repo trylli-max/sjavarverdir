@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sjávarverðir</title>
+<meta name="description" content="Neðansjávarróbótar sem grípa úrgang undir sjókvíum áður en hann nær hafsbotni. Verkefni Áttavitanna í Garðaskóla fyrir Umhverfisfréttafólk.">
+<meta property="og:title" content="Sjávarverðir"><meta property="og:description" content="Neðansjávarróbótar sem grípa úrgang undir sjókvíum áður en hann nær hafsbotni."><meta property="og:type" content="website">
+<meta name="theme-color" content="#06303a">
+<link rel="icon" href="img/r/litill.webp" type="image/webp">
+<style>
+@font-face{font-family:BC;font-weight:500;src:url(f/bc500.woff2);font-display:swap}
+@font-face{font-family:BC;font-weight:600;src:url(f/bc600.woff2);font-display:swap}
+@font-face{font-family:BC;font-weight:700;src:url(f/bc700.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:400;src:url(f/b400.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:500;src:url(f/b500.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:600;src:url(f/b600.woff2);font-display:swap}
+:root{color-scheme:dark;--ink:#04222a;--pale:#e9f3f1;--mute:#a3c0c3;--yel:#f6b912;--waste:#cf9458;--fog:#e6edeb;--g:clamp(18px,4vw,64px);--cond:BC,"Arial Narrow",sans-serif;--body:B,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#06303a}
+body{margin:0;background:#06303a;color:var(--pale);font:400 18px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(44px,7.2vw,112px);letter-spacing:-.012em}
+h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05}
+p{margin:0;text-wrap:pretty}img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit}
+.g{padding-inline:var(--g)}
+.lead{font-size:clamp(19px,1.7vw,24px);line-height:1.5}
+.lt{background:var(--fog);color:var(--ink);--mute:#48646a}
+:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform 1s cubic-bezier(.16,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#061a27;transition:opacity .8s}
+#ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#idim{position:absolute;inset:0;background:#04121c;pointer-events:none}
+#icap{position:absolute;inset:auto 0 clamp(40px,9vh,90px);text-align:center;padding:0 24px;pointer-events:none}
+#icap p{display:inline-block;max-width:32ch;font:600 clamp(24px,3vw,40px)/1.15 var(--cond);text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 30px #000}
+#icap h1{font-size:clamp(60px,14vw,210px);font-weight:700;line-height:.9}
+#icap small{font:500 clamp(17px,1.7vw,23px) var(--body);color:#d5e6e6}
+#icap.c{inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#iskip{position:absolute;top:20px;right:var(--g);min-height:44px;padding:8px 20px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(4,18,28,.45);cursor:pointer;font-weight:500}
+#iskip:hover{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+#iplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yel);color:var(--ink);border:0;border-radius:4px;padding:16px 30px;font:600 24px var(--cond);cursor:pointer}
+#iprog{position:absolute;inset:auto 0 0;height:4px;background:rgba(255,255,255,.15)}#ibar{height:100%;width:0;background:var(--yel)}
+</style>
+<div id="intro" role="dialog" aria-label="Kynningarmyndband um Sjávarverði"><video id="ivid" muted playsinline preload="auto"></video><div id="idim"></div><div id="icap"></div><button id="iplay" hidden>Spila kynningu</button><button id="iskip">Sleppa</button><div id="iprog"><div id="ibar"></div></div></div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+#top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;height:72px;padding-inline:var(--g);transition:transform .4s,background .3s}
+#top.up{transform:translateY(-100%)}#top.bg{background:#04222a}
+#top b{font:700 25px var(--cond)}#top b a{text-decoration:none}
+#top nav{margin-left:auto;display:flex;gap:26px}
+#top nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;border-bottom:2px solid transparent}#top nav a:hover{border-color:var(--yel)}
+#top button{border:0;background:var(--yel);color:#04222a;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;font-size:16px;cursor:pointer}
+#gauge{position:fixed;right:calc(var(--g)*.3);top:50%;height:56vh;translate:0 -50%;width:46px;z-index:15;pointer-events:none;transition:opacity .4s;font:600 15px var(--cond)}
+#gauge i{position:absolute;right:0;height:1.5px;width:9px;background:currentColor;opacity:.55}#gauge i.m{width:18px;opacity:.9}
+#gauge u{position:absolute;right:24px;translate:0 -50%;text-decoration:none;opacity:.75}
+#mk{position:absolute;right:-2px;translate:0 -50%;background:var(--yel);color:#04222a;padding:3px 8px;border-radius:3px;font-size:19px;font-weight:700;white-space:nowrap}
+@media(max-width:1000px){#gauge{display:none}#top nav{display:none}#top button{margin-left:auto}}
+</style>
+<header id="top"><b><a href="#upp">Sjávarverðir</a></b><nav aria-label="Kaflar"><a href="#vandinn">Vandinn</a><a href="#robotinn">Róbótinn</a><a href="#hermun">Hermun</a><a href="#alit">Álit</a><a href="#kerfid">Kerfið</a><a href="#lidid">Liðið</a></nav><button id="replay" type="button">Spila kynningu</button></header>
+<div id="gauge" aria-hidden="true"></div>
+
+<main id="upp">
+<style>
+#hero{position:relative;height:100svh;min-height:600px;overflow:hidden;--wl:47%}
+#sky{position:absolute;inset:0 0 auto;height:60%;background:url(img/fjordur.jpg) 50% 72%/cover}
+#sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,38,48,.62),rgba(6,48,58,.38) 60%,rgba(6,48,58,.5))}
+#sea{position:absolute;inset:0;background:radial-gradient(90% 70% at 60% 42%,#2390a0 0,#12687a 38%,#0a4654 70%,#06303a)}
+#sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(101deg,transparent 0 7vw,rgba(190,245,245,.055) 9vw 11vw,transparent 14vw 19vw);-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}
+.ttl{position:absolute;left:0;right:0;top:var(--wl);text-align:center;font:700 18.4vw/.72 var(--cond);letter-spacing:-.018em;translate:0 -56%;white-space:nowrap;color:#fff}
+#sea .ttl{color:#bfe9e6;opacity:.92}
+#line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hbot{position:absolute;left:50%;top:calc(var(--wl) + 1%);width:min(92vw,102svh);height:auto;translate:-47% 0;filter:drop-shadow(0 40px 50px rgba(0,25,32,.55))}
+#hero .in{position:absolute;left:var(--g);bottom:clamp(24px,5vh,56px);max-width:25ch;font:500 clamp(21px,2vw,30px)/1.25 var(--cond);z-index:2}
+#hero .in2{position:absolute;right:calc(var(--g) + 40px);bottom:clamp(24px,5vh,56px);text-align:right;font-size:16px;line-height:1.45;color:#d2e6e6;z-index:2}
+@media(max-width:760px){#hero{--wl:38%}.ttl{font-size:18.6vw}#hbot{width:128vw;top:45%;translate:-47% 0}#hero .in2{display:none}#hero .in{right:var(--g)}#sky{background-position:78% 72%}}
+</style>
+<section id="hero" data-m="0" data-c="6,48,58">
+<div id="sky"></div>
+<h1 class="ttl">SJÁVARVERÐIR</h1>
+<div id="sea"><div class="ttl" id="t2" aria-hidden="true">SJÁVARVERÐIR</div><img id="hbot" src="img/r/hero.webp" alt="Þrívíddarlíkan af Sjávarverði: dökkur róbóti með gulum röndum, grind að framan og tveimur skrúfum að aftan" width="2200" height="1100"></div>
+<svg id="line" aria-hidden="true"><path fill="none" stroke="#eafcfa" stroke-width="2.5" stroke-opacity=".85"/></svg>
+<p class="in">Neðansjávarróbótar sem grípa úrgang undir sjókvíum áður en hann nær hafsbotni.</p>
+<p class="in2">Áttavitarnir, Garðaskóla<br>Umhverfisfréttafólk</p>
+</section>
+
+<style>
+#spurn{padding-block:clamp(120px,20vh,240px) clamp(100px,16vh,190px)}
+#q{font:600 clamp(46px,8.4vw,136px)/.96 var(--cond);letter-spacing:-.015em;max-width:12.5em}
+#q span{opacity:.16;transition:opacity .35s}#q span.on{opacity:1}
+#spurn .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);margin-top:clamp(50px,9vh,110px);max-width:1100px;margin-left:auto;padding-right:40px}
+#spurn .two p{color:var(--mute)}#spurn .two strong{display:block;color:var(--pale);font:600 clamp(26px,2.3vw,34px)/1.1 var(--cond);margin-bottom:12px}
+@media(max-width:760px){#spurn .two{grid-template-columns:minmax(0,1fr);padding-right:0}}
+</style>
+<section id="spurn" class="g" data-m="4" data-c="7,60,71">
+<h2 id="q">Getum við komið í veg fyrir að fastur úrgangur nái hafsbotni?</h2>
+<div class="two">
+<p class="rv"><strong>Hvorki með né á móti</strong>Sjókvíaeldi er umdeilt og við erum hlutlaus í þeirri umræðu. Við erum að bæta eitthvað sem er nú þegar til – hvorki að styðja sjókvíaeldi né vera á móti því.</p>
+<p class="rv"><strong>Þannig kviknaði hugmyndin</strong>Við heyrðum hvernig úrgangur frá sjókvíaeldi getur haft áhrif á líffræðilegan fjölbreytileika undir kvíunum. Þá kviknaði spurningin: Gætum við safnað honum á leiðinni niður?</p>
+</div>
+</section>
+
+<style>
+#vandinn{position:relative}
+.band{position:relative;min-height:min(108vh,1000px);display:flex;align-items:flex-end;padding-block:0 clamp(40px,8vh,90px)}
+.band::before{content:"";position:absolute;inset:0;background:url(img/net.jpg) 60% 30%/cover;-webkit-mask:linear-gradient(transparent,#000 22%,#000 62%,transparent);mask:linear-gradient(transparent,#000 22%,#000 62%,transparent)}
+.band h2{position:relative;max-width:9em}
+.fall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);padding-right:calc(var(--g) + 40px);padding-bottom:clamp(110px,18vh,210px)}
+.fall li{list-style:none;border-top:2px solid var(--waste);padding-top:20px}
+.fall li:nth-child(2){margin-top:clamp(0px,9vw,150px)}.fall li:nth-child(3){margin-top:clamp(0px,18vw,300px)}
+.fall h3{margin-bottom:12px}.fall p{color:var(--mute);max-width:34ch}
+ul{margin:0}
+@media(max-width:760px){.fall{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}.fall li{margin:0!important}}
+</style>
+<section id="vandinn" data-m="13" data-c="5,44,54">
+<div class="band g"><h2 class="rv">Það sem fellur úr kvínni sést ekki frá yfirborðinu.</h2></div>
+<ul class="fall g">
+<li class="rv"><h3>Það sekkur</h3><p>Óétið fóður og úrgangur frá fiskunum fellur niður í sjóinn.</p></li>
+<li class="rv"><h3>Það rekur</h3><p>Hafstraumar geta fært úrganginn langt til hliðar áður en hann sest. Sjávarverðirnir þurfa því að staðsetja sig rétt.</p></li>
+<li class="rv"><h3>Það safnast upp</h3><p>Þegar mikið af lífrænum úrgangi safnast á botninn getur niðurbrotið gengið á súrefni og haft áhrif á botndýr.</p></li>
+</ul>
+</section>
+
+<style>
+#robotinn{height:760vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#rc{position:absolute;inset:0;width:100%;height:100%}
+#stage>.hd{position:absolute;left:var(--g);right:var(--g);top:clamp(76px,11vh,120px);text-align:center}
+#stage>.hd h2{font-size:clamp(42px,6.2vw,100px);max-width:11em;margin-inline:auto}
+#cap{position:absolute;left:var(--g);top:clamp(84px,13vh,150px);width:min(30vw,390px)}
+#cap div{position:absolute;inset:0 0 auto;opacity:0;will-change:opacity,transform}
+#cap h3{font-size:clamp(54px,6.4vw,104px);line-height:.9;color:var(--yel);margin-bottom:14px}
+#cap p{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+#idx{position:absolute;right:calc(var(--g) + 48px);top:clamp(88px,14vh,158px);display:grid;opacity:0;transition:opacity .3s;text-align:right}
+#idx button{background:none;border:0;cursor:pointer;font:500 23px/1 var(--cond);padding:9px 0;min-height:40px;opacity:.5;text-align:right;transition:opacity .5s,color .5s}
+#idx button:hover{opacity:1}#idx button[aria-current=true]{opacity:1;color:var(--yel)}
+#ld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){#cap{width:auto;right:var(--g);top:84px}#idx{left:var(--g);right:var(--g);top:auto;bottom:22px;display:flex;justify-content:space-between;gap:4px}#idx button{font-size:17px;min-height:44px}#ld{display:none}}
+</style>
+<section id="robotinn" data-m="22" data-c="4,34,42" aria-label="Róbótinn og hlutar hans">
+<div id="stage"><canvas id="rc" role="img" aria-label="Þrívíddarlíkan af Sjávarverði sem opnast í trekt, dælu, síu, safnhólf og skrúfur"></canvas><svg id="ld" aria-hidden="true"><path fill="none" stroke="#f6b912" stroke-width="2"/><circle r="6" fill="#f6b912"/></svg>
+<div class="hd"><h2>Hvað ef við grípum úrganginn á leiðinni niður?</h2></div>
+<div id="cap"></div><div id="idx"></div></div>
+</section>
+
+<style>
+#hermun{padding-block:clamp(90px,15vh,180px)}
+#hermun .hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding-right:calc(var(--g) + 40px);margin-bottom:clamp(28px,5vh,56px)}
+#hermun .hd p{color:var(--mute)}
+#sim{width:100%;height:clamp(400px,68vh,720px)}
+.ctl{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;padding-block:24px}
+.tg{display:flex;border:1.5px solid #4b7b84;border-radius:4px}
+.tg button{border:0;background:none;min-height:48px;padding:0 20px;font-weight:600;cursor:pointer;font-size:17px}
+.tg [aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.ctl label{display:flex;align-items:center;gap:14px;font-weight:500}
+.ctl input{accent-color:var(--yel);width:180px;height:44px}
+#rs{background:none;border:0;border-bottom:1.5px solid;padding:0;min-height:36px;cursor:pointer;font-weight:500}
+.meters{display:flex;gap:clamp(24px,4vw,44px);margin-left:auto;padding-right:44px}
+.meters b{display:block;font:700 clamp(44px,4.6vw,72px)/.9 var(--cond);font-variant-numeric:tabular-nums;min-width:1.7em}
+.meters span{font-size:15px;color:var(--mute)}.meters div:nth-child(2) b{color:var(--waste)}.meters div:nth-child(3) b{color:var(--yel)}
+.sm{font-size:15px;color:var(--mute)}
+@media(max-width:760px){#hermun .hd{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}.meters{margin:0;padding:0;width:100%;justify-content:space-between;gap:12px}}
+</style>
+<section id="hermun" data-m="26" data-c="4,28,35">
+<div class="hd g"><h2 class="rv">Slökktu á þeim og sjáðu hvað gerist.</h2><p class="lead rv">Agnir falla úr kvínni og straumurinn ber þær til hliðar. Þú stjórnar bæði straumnum og Sjávarvörðunum.</p></div>
+<canvas id="sim" role="img" aria-label="Hermun: agnir falla úr sjókví og þrír róbótar grípa þær áður en þær ná botni"></canvas>
+<div class="ctl g">
+<div class="tg" role="group" aria-label="Sjávarverðir"><button id="on" aria-pressed="true">Með Sjávarvörðum</button><button id="off" aria-pressed="false">Án þeirra</button></div>
+<label for="cur">Straumur<input id="cur" type="range" min="0" max="10" value="4"></label><button id="rs">Byrja upp á nýtt</button>
+<div class="meters"><div><b id="mC">0</b><span>gripnar</span></div><div><b id="mB">0</b><span>á botninn</span></div><div><b id="mP">–</b><span>hlutfall gripið</span></div></div>
+</div><p class="g sm">Einföld skýringarhermun til að sýna hugmyndina, ekki mælingar.</p>
+</section>
+
+<style>
+#alit{padding-block:clamp(90px,15vh,180px) clamp(130px,22vh,260px)}
+#alit>h2{margin-bottom:clamp(40px,8vh,90px)}
+.ex{display:grid;grid-template-columns:clamp(84px,11vw,170px) minmax(0,1fr);gap:clamp(18px,3.6vw,64px);padding-block:clamp(30px,5vh,56px);border-top:1.5px solid #2c5660;margin-right:calc(var(--g) + 40px);margin-left:var(--g)}
+.ex img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:3px;filter:saturate(.75)}
+.ex blockquote,.ex .say{margin:0 0 22px;font:500 clamp(28px,3.9vw,62px)/1.08 var(--cond);max-width:22em;text-wrap:pretty}
+.ex b{display:block;font-weight:600}.ex cite,.ex small{font-style:normal;font-size:17px;color:var(--mute)}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 60px;margin:clamp(40px,8vh,90px) calc(var(--g) + 40px) 0 var(--g);background:var(--yel);color:var(--ink);padding:clamp(26px,4vw,60px);border-radius:4px}
+@media(max-width:1000px){.ex{margin-right:var(--g)}.learn{grid-template-columns:minmax(0,1fr);margin-right:var(--g)}}
+</style>
+<section id="alit" data-m="30" data-c="3,20,25">
+<h2 class="g rv">Við spurðum fólk sem þekkir hafið.</h2>
+<article class="ex rv"><img src="img/gudmundur.jpg" alt="Guðmundur Ólafsson"><div><blockquote>„Við myndum alltaf sjá hag í því að vera með búnað sem gæti minnkað álag á botninn og þá gert það að verkum að við gætum stytt hvíldartímann á okkar svæðum.“</blockquote><cite><b>Guðmundur Ólafsson</b>Gæðastjóri eldis hjá Arctic Fish</cite></div></article>
+<article class="ex rv"><img src="img/sveinn2.jpg" alt="Sveinn Óli Pálmarsson"><div><blockquote>„Þessi hugmynd er ekki bara nýtileg fyrir náttúruvernd heldur líka sem umbætur fyrir rekstrargrundvöll fyrirtækjanna.“</blockquote><cite><b>Sveinn Óli Pálmarsson</b>Framkvæmdastjóri hjá Vatnaskilum</cite></div></article>
+<article class="ex rv"><img src="img/magnus.jpg" alt="Magnús Freyr Ólafsson"><div><p class="say">Hafstraumar dreifa úrgangi frá fiskeldi. Agnir geta borist til hliðar og safnast fyrir á mjúkum hafsbotni.</p><small><b>Magnús Freyr Ólafsson</b>Líffræðingur hjá Hafró, ábending hans endursögð</small></div></article>
+<div class="learn rv"><h3>Þetta lærðum við</h3><p class="lead">Sjávarverðirnir þurfa að geta safnað litlum ögnum, svo sem saur og fóðurleifum, á meðan þær eru enn á hreyfingu í sjónum. Þannig væri hægt að minnka álag á lífríkið og stuðla að verndun líffræðilegrar fjölbreytni á hafsbotninum.</p></div>
+</section>
+
+<style>
+.rise{display:block;width:100%;height:clamp(50px,8vw,130px);margin-bottom:-1px}
+#kerfid{padding-block:clamp(40px,7vh,90px) clamp(90px,15vh,180px)}
+#kerfid .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(30px,5vw,90px);align-items:center;padding-right:calc(var(--g) + 40px)}
+#kerfid .hd p{margin-top:24px;max-width:38ch}
+#map{width:100%;height:auto;background:#0b4f5e;border-radius:4px}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin:clamp(50px,9vh,110px) calc(var(--g) + 40px) 0 var(--g);padding:0;list-style:none}
+.dock li{border-top:3px solid var(--ink);padding-top:18px}.dock h3{margin-bottom:10px}.dock p{color:var(--mute)}
+@media(max-width:900px){#kerfid .hd,.dock{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}.dock{margin-right:var(--g);padding:0}}
+</style>
+<svg class="rise" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C200 10 420 20 640 62S1120 118 1440 40V120H0Z" fill="#8fb9bb" opacity=".45"/><path d="M0 92C240 40 460 50 700 84S1180 122 1440 66V120H0Z" fill="#e6edeb"/></svg>
+<section id="kerfid" class="lt" data-m="0" data-c="3,20,25">
+<div class="hd g"><div class="rv"><h2>Níu róbótar. Þrjár kvíar. Ein stöð.</h2><p class="lead">Þrír róbótar vinna undir hverri kví. Allir níu deila einni tengistöð sem stendur ofan sjávar, með þremur tengiplássum.</p></div>
+<svg id="map" class="rv" viewBox="0 0 760 520" role="img" aria-label="Skýringarmynd séð ofan frá: þrjár kvíar með þremur róbótum hver og ein tengistöð í miðjunni"></svg></div>
+<ul class="dock">
+<li class="rv"><h3>Snúa aftur</h3><p>Þegar safnhólfið fyllist eða rafhlaðan tæmist fer róbótinn upp að stöðinni.</p></li>
+<li class="rv"><h3>Tæma</h3><p>Föstu agnirnar fara í stærri, lokaðan geymslutank á stöðinni.</p></li>
+<li class="rv"><h3>Hlaða</h3><p>Í þurru, öruggu hólfi væri hægt að hlaða rafhlöðuna eða skipta um hana.</p></li>
+</ul>
+</section>
+
+<style>
+#thro{padding-block:0 clamp(90px,15vh,180px)}
+#thro h2{margin-bottom:clamp(30px,6vh,70px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,28px);padding-right:calc(var(--g) + 40px)}
+.tri figure{margin:0}.tri .im{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#0b4f5e;display:grid;align-items:center}
+.tri img{width:100%;height:100%;object-fit:cover}.tri .im.c img{object-fit:contain;padding:3%}
+.tri figcaption{padding-top:14px;color:var(--mute);max-width:36ch}.tri figcaption b{display:block;color:var(--ink);font:600 clamp(26px,2.3vw,34px)/1.1 var(--cond);margin-bottom:4px}
+@media(max-width:760px){.tri{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}}
+</style>
+<section id="thro" class="lt" data-m="0" data-c="3,20,25">
+<h2 class="g rv">Frá blaði að líkani.</h2>
+<div class="tri g">
+<figure class="rv"><div class="im"><img src="img/skissa2.jpg" alt="Fyrsta blýantsskissa liðsins af róbótanum" loading="lazy"></div><figcaption><b>Skissan</b>Fyrsta hugmyndin: sían, safnhólfið og hvernig vatn og agnir flæða í gegn.</figcaption></figure>
+<figure class="rv"><div class="im"><img src="img/teikning2.jpg" alt="Lituð skýringarteikning af Sjávarverði" loading="lazy"></div><figcaption><b>Teikningin</b>Hver hluti fær sinn stað, frá trekt að skrúfum.</figcaption></figure>
+<figure class="rv"><div class="im c"><img src="img/r/hero.webp" alt="Tölvuteiknað þrívíddarlíkan af Sjávarverði" loading="lazy"></div><figcaption><b>Líkanið</b>Tölvuteiknað í þrívídd eftir teikningunni.</figcaption></figure>
+</div>
+</section>
+
+<style>
+#lidid{padding-bottom:clamp(100px,16vh,200px)}
+#names{font:600 clamp(48px,9.2vw,150px)/.94 var(--cond);letter-spacing:-.015em;margin:clamp(24px,4vh,50px) 0 clamp(40px,8vh,90px);padding-right:40px}
+#names span{transition:color .2s}#names span:hover{color:#0d7587}
+.ph{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(12px,1.6vw,28px);padding-right:calc(var(--g) + 40px);align-items:end}
+.ph img{width:100%;border-radius:4px;object-fit:cover}.ph img:first-child{aspect-ratio:4/3}.ph img:last-of-type{aspect-ratio:5/4}
+.ph p{margin-bottom:26px}
+@media(max-width:760px){.ph{grid-template-columns:minmax(0,1fr);padding-right:var(--g)}#names{padding:0}}
+</style>
+<section id="lidid" class="lt" data-m="0" data-c="3,20,25">
+<div class="g"><h3 class="rv">Áttavitarnir í Garðaskóla</h3><p id="names" class="rv"></p></div>
+<div class="ph g"><img class="rv" src="img/lid-smidi.jpg" alt="Liðsmaður við LEGO-smíði" loading="lazy"><div class="rv"><p class="lead">Við höfum unnið saman að tæknilegum verkefnum og þróun hugmynda, bæði í LEGO-smíði og forritun.</p><img src="img/lid-forritun.jpg" alt="Tveir liðsmenn forrita við fartölvu" loading="lazy"></div></div>
+</section>
+</main>
+
+<style>
+#end{position:relative;background:radial-gradient(80% 90% at 68% 55%,#0f5b6b,#073641 55%,#04222a);overflow:hidden}
+#end .a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:20px;min-height:100svh;padding-block:clamp(80px,12vh,140px)}
+#end h2{margin-bottom:28px}#end p.lead{max-width:36ch;color:#cfe3e3}
+#end .a img{width:118%;max-width:none;margin-left:-10%}
+#end video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
+#end .v{display:grid;gap:22px;padding-bottom:clamp(80px,13vh,150px)}
+#end .b{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;border-top:1.5px solid #2c5660;margin-inline:var(--g);padding-block:26px;font-size:15px;color:var(--mute)}
+#end .big{font:600 clamp(40px,6.6vw,110px)/.98 var(--cond);letter-spacing:-.012em;max-width:11.5em;padding-bottom:clamp(60px,10vh,120px);color:#fff}
+@media(max-width:860px){#end .a{grid-template-columns:minmax(0,1fr)}#end .a img{width:126%;margin-left:-14%}}
+</style>
+<footer id="end" data-m="0" data-c="4,34,42">
+<div class="a g"><div class="rv"><h2>Næst: frumgerð.</h2><p class="lead">Fyrsta markmiðið væri að smíða frumgerð sem getur safnað föstum ögnum í vatni. Síðan yrði hönnunin bætt út frá mælingum og kannað hvort hugmyndin gæti einhvern tíma nýst í raunverulegu fiskeldi.</p></div><img src="img/r/fram.webp" alt="Sjávarvörður séður framan frá með kveikt ljós" loading="lazy"></div>
+<div class="v g" id="myndband"><h3>Horfðu á allt myndbandið</h3><video controls playsinline preload="none" poster="img/plakat2.jpg"><source src="img/sjavarverdir.mp4" type="video/mp4"><source src="img/sjavarverdir.webm" type="video/webm"></video></div>
+<p class="big g">„Við viljum grípa vandann áður en hann nær botninum.“</p>
+<div class="b"><span>Sjávarverðir. Áttavitarnir, Garðaskóla. Umhverfisfréttafólk.</span><span>Dýptarmælirinn á síðunni er til skýringar.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=u=>{u=cl(u);return u*u*(3-2*u)};
+$('#names').innerHTML=["Auguste","Baldur","Börkur","Dagur","Haukur","Ingunn","Kjartan","Tryggvi"].map((n,i,a)=>`<span>${n}${i<a.length-1?',':''}</span>`).join(' ');
+$('#q').innerHTML=$('#q').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(e=>io.observe(e));
+// kerfið, séð ofan frá
+{const K=[[150,140],[610,140],[380,410]],S=[380,190];let s='';
+for(const[x,y]of K)s+=`<path d="M${x} ${y}L${S}" stroke="#f6b912" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+K.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="98" fill="#0d6474" stroke="#04222a" stroke-width="11"/><circle cx="${x}" cy="${y}" r="98" fill="none" stroke="#e6edeb" stroke-width="2"/><g stroke="#e6edeb" stroke-opacity=".16">`;
+for(let k=-80;k<=80;k+=20){const h=Math.sqrt(92*92-k*k);s+=`<path d="M${x+k} ${y-h}V${y+h}M${x-h} ${y+k}H${x+h}"/>`}
+s+='</g>';for(let k=0;k<3;k++)s+=`<g class="rb" data-k="${i},${k}"><rect x="-19" y="-9" width="31" height="18" rx="4" fill="#0a171b"/><path d="M-19-9l-9-4v26l9-4z" fill="#2b3a3f"/><path d="M-17-9h4v18h-4zM5-9h4v18H5z" fill="#f6b912"/><rect x="12" y="-14" width="7" height="10" rx="2" fill="#0a171b"/><rect x="12" y="4" width="7" height="10" rx="2" fill="#0a171b"/></g>`;
+s+=`<text x="${x}" y="${y+(i==2?-112:128)}" text-anchor="middle" fill="#e6edeb" font-family="BC,sans-serif" font-weight="600" font-size="22" ${i==2?'visibility="hidden"':''}>Kví ${i+1}</text>`});
+s+=`<text x="500" y="418" fill="#e6edeb" font-family="BC,sans-serif" font-weight="600" font-size="22">Kví 3</text><rect x="${S[0]-66}" y="${S[1]-52}" width="132" height="84" rx="5" fill="#e6edeb"/>`;
+[-40,0,40].forEach(d=>s+=`<rect x="${S[0]+d-16}" y="${S[1]-6}" width="32" height="28" rx="3" fill="#f6b912"/>`);
+s+=`<text x="${S[0]}" y="${S[1]-20}" text-anchor="middle" fill="#04222a" font-family="BC,sans-serif" font-weight="700" font-size="23">Tengistöð</text>`;
+$('#map').innerHTML=s;
+const rb=$$('.rb');let on=still;new IntersectionObserver(e=>on=e[0].isIntersecting).observe($('#map'));
+const put=t=>rb.forEach(e=>{const[i,k]=e.dataset.k.split(',').map(Number),[x,y]=K[i],a=t*.22+k*2.094+i,wx=x+Math.cos(a)*56,wy=y+Math.sin(a)*56;
+ const cyc=(t+(i*3+k)*7)%63,go=cyc<9?ss(cyc<3?cyc/3:cyc>6?(9-cyc)/3:1):0,sx=S[0]-40+k*40,sy=S[1]+46;
+ let ang=a+Math.PI/2+Math.PI;if(cyc<9)ang=cyc<6?Math.atan2(wy-sy,wx-sx):Math.atan2(sy-wy,sx-wx);
+ e.setAttribute('transform',`translate(${wx+(sx-wx)*go} ${wy+(sy-wy)*go}) rotate(${ang*57.3})`)});
+put(4);if(!still){const L=n=>{if(on)put(n/1000);requestAnimationFrame(L)};requestAnimationFrame(L)}}
+// dýptarmælir
+const G=$('#gauge');{let s='';for(let m=0;m<=30;m++)s+=`<i class="${m%5?'':'m'}" style="top:${m/30*100}%"></i>`+(m%10?'':`<u style="top:${m/30*100}%">${m}</u>`);G.innerHTML=s+'<div id="mk">0 m</div>'}
+const secs=$$('[data-m]').map(e=>({e,m:+e.dataset.m,c:e.dataset.c.split(',').map(Number),lt:e.classList.contains('lt')}));
+let depth=0,isLt=false;
+// róbótinn
+const N=44,fr=new Array(N),rc=$('#rc'),x=rc.getContext('2d');let RW=1,RH=1;
+const order=[0,43,22,11,33,...Array(N).keys()].filter((v,i,a)=>a.indexOf(v)==i);
+const load=()=>order.forEach((k,i)=>{const m=new Image;m.src=`img/r/${String(k).padStart(3,'0')}.webp`;m.decode().then(()=>{fr[k]=m;drawn=''}).catch(()=>{})});
+const T=[["Trekt","Safnar úrgangsögnum sem eru á hreyfingu í sjónum.",.17,.71,.1,.24],["Dæla","Dregur vatn og agnir inn í róbótann.",.345,.68,.06,.15],["Sía","Skilur agnirnar frá vatninu.",.478,.64,.075,.16],["Safnhólf","Geymir úrganginn í lokuðu hólfi þar til róbótinn er tæmdur.",.622,.595,.08,.15],["Vatn út","Hreinsað vatn fer aftur í hafið og tvær skrúfur knýja róbótann áfram.",.775,.545,.1,.23],["Um borð","Myndavél og skynjarar sjá um stýringu og eftirlit, stjórntölva stýrir ferlinum og rafhlaðan knýr allt.",.48,.27,.17,.28]];
+$('#idx').innerHTML=T.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const sec=$('#robotinn'),cap=$('#cap'),hd=$('#stage>.hd'),idx=$$('#idx button'),ld=$('#ld path'),dt_=$('#ld circle');
+const A0=.26,A1=.91,W1=(A1-A0)/6;
+idx.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*(A0+W1*(i+.5)),behavior:still?'auto':'smooth'})));
+cap.innerHTML=T.map(q=>`<div><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('');
+const cs=[...cap.children],off=document.createElement('canvas'),o=off.getContext('2d');let ch=[],DPR=1,ps=-1,lt=0,drawn='',lastA=-2;
+const size=()=>{DPR=Math.min(devicePixelRatio||1,1.75);RW=rc.clientWidth;RH=rc.clientHeight;rc.width=off.width=RW*DPR;rc.height=off.height=RH*DPR;x.setTransform(DPR,0,0,DPR,0,0);ch=cs.map(e=>e.offsetHeight);drawn=''};
+new ResizeObserver(size).observe(rc);size();document.fonts.ready.then(size);
+const near=k=>{for(let d=0;d<N;d++){if(fr[k-d])return fr[k-d];if(fr[k+d])return fr[k+d]}};
+const mix=(w,f)=>{let a=0,b=0;w.forEach((v,i)=>{a+=v*f(i);b+=v});return b?a/b:0};
+function robot(now){const b=sec.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50){ps=-1;return}
+ const goal=cl(-b.top/(b.height-innerHeight)),dt=Math.min(.05,(now-lt)/1000||0);lt=now;
+ // framvindan eltir skrunið mjúklega
+ ps=ps<0||still?goal:ps+(goal-ps)*(1-Math.exp(-dt*5.5));if(Math.abs(goal-ps)<.00005)ps=goal;
+ const p=ps,mob=RW<760,key=p.toFixed(5);if(key===drawn)return;
+ const e=p<.5?ss((p-.07)/.17):1-ss((p-.925)/.07),im=near(Math.round(e*(N-1)));if(!im)return;drawn=key;
+ // vægi hvers hluta: skarast um þriðjung af hverju skrefi
+ const f=(p-A0)/W1,B=.19,w=T.map((_,i)=>ss((f-i+B)/(2*B))*(1-ss((f-i-1+B)/(2*B)))),on=cl(w.reduce((a,b)=>a+b,0));
+ const h1=1-ss((p-.06)/.06);hd.style.opacity=h1;hd.style.transform=`translateY(${(h1-1)*50}px)`;
+ const iv=ss((p-.19)/.05)*(1-ss((p-.92)/.03)),ix=$('#idx');ix.style.opacity=iv;ix.style.pointerEvents=iv>.5?'auto':'none';ix.style.visibility=iv?'visible':'hidden';
+ cs.forEach((c,i)=>{const v=ss((w[i]-.5)*2),d=f<i+.5?1:-1;c.style.opacity=v;c.style.transform=`translateY(${(1-v)*26*d}px)`;c.style.visibility=v?'visible':'hidden'});
+ const a=on>.5?w.indexOf(Math.max(...w)):-1;if(a!==lastA){lastA=a;idx.forEach((q,i)=>q.setAttribute('aria-current',i===a))}
+ // myndavélin fylgir hlutanum
+ const px=mix(w,i=>T[i][2])||.5,py=mix(w,i=>T[i][3])||.5,cxm=.5+(px-.5)*on;
+ const W=mob?RW*(1.25+1.25*e):Math.min(RW,RH*1.72)*(.8+.2*e)*(1+.07*on),H=W/2,X=mob?RW/2-W*cxm:RW/2-W*.5-(px-.5)*on*W*.11,Y=mob?RH*.56-H*.52:RH*(.64-.085*e)-H*.5-(py-.55)*on*H*.08;
+ x.clearRect(0,0,RW,RH);x.globalAlpha=1-.76*on;x.drawImage(im,X,Y,W,H);x.globalAlpha=1;
+ if(on>0){o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.clearRect(0,0,off.width,off.height);
+  T.forEach((q,i)=>{if(w[i]<.004)return;o.setTransform(DPR*q[4]*W*1.16,0,0,DPR*q[5]*H*1.16,DPR*(X+q[2]*W),DPR*(Y+q[3]*H));const g=o.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(0,0,0,${w[i]})`);g.addColorStop(.8,`rgba(0,0,0,${w[i]})`);g.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=g;o.fillRect(-1,-1,2,2)});
+  o.setTransform(DPR,0,0,DPR,0,0);o.globalCompositeOperation='source-in';o.drawImage(im,X,Y,W,H);x.drawImage(off,0,0,RW,RH)}
+ if(!mob){const x0=cap.offsetLeft,y0=cap.offsetTop+mix(w,i=>ch[i])+20,lx=mix(w,i=>X+(T[i][2]-(i==5?T[i][4]:0))*W),ty=mix(w,i=>i==5?cap.offsetTop+ch[5]+20:Math.max(cap.offsetTop+ch[i]+20,Y+(T[i][3]-T[i][5]*.8*.5*2)*H)),r=ss((on-.3)/.7),L=lx-x0+ty-y0,D=L*r;
+  ld.setAttribute('d',`M${x0} ${y0}H${lx}V${ty}`);ld.setAttribute('stroke-dasharray',`${D} 9999`);dt_.setAttribute('cx',lx);dt_.setAttribute('cy',ty);dt_.setAttribute('r',6*ss((on-.85)/.15));ld.style.opacity=on?1:0}
+}
+// forsíða: vatnslínan
+const hero=$('#hero'),sea=$('#sea'),wl=$('#line path'),t2=$('#t2'),hb=$('#hbot');
+function water(t){const r=hero.getBoundingClientRect();if(r.bottom<0)return;const w=r.width,h=r.height,y0=h*parseFloat(getComputedStyle(hero).getPropertyValue('--wl'))/100,o=-r.top;let d='';
+ for(let i=0;i<=40;i++){const X=w*i/40,y=y0-o*.35+Math.sin(X*.0052+t*.9)*9+Math.sin(X*.013-t*1.3)*4+Math.sin(X*.031+t*2.1)*1.6;d+=(i?'L':'M')+X.toFixed(1)+' '+y.toFixed(1)}
+ wl.setAttribute('d',d);sea.style.clipPath=`path("${d}L${w} ${h+2}L0 ${h+2}Z")`;
+ t2.style.transform=`translate(${(Math.sin(t*.8)*5+9).toFixed(1)}px,${(Math.sin(t*1.1)*3+4).toFixed(1)}px) skewX(${(-3+Math.sin(t*.7)*1.2).toFixed(2)}deg)`;
+ hb.style.transform=`translate(0,${(Math.sin(t*.9)*9+o*.12).toFixed(1)}px) rotate(${(Math.sin(t*.6)*.9).toFixed(2)}deg)`}
+// agnir sem falla
+const sn=$('#snow'),sc=sn.getContext('2d');let SW,SH;const F=[...Array(innerWidth<760?38:80)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random(),p:Math.random()*6}));
+const ssz=()=>{SW=sn.width=innerWidth;SH=sn.height=innerHeight};addEventListener('resize',ssz);ssz();
+let lastY=scrollY;
+function snow(t){const dy=scrollY-lastY;sc.clearRect(0,0,SW,SH);if(isLt)return;const a=cl((depth-3)/9)*(depth>27?.55:1);if(a<=0)return;
+ for(const f of F){f.y+=(.0006+f.z*.0013)-dy*.00025*(.3+f.z);f.x+=.00025+Math.sin(t+f.p)*.0002;f.y=(f.y%1+1)%1;f.x=(f.x%1+1)%1;const r=1+f.z*f.z*4.2;sc.globalAlpha=a*(.14+.36*f.z);sc.fillStyle='#cf9458';sc.beginPath();sc.ellipse(f.x*SW,f.y*SH,r,r*.78,f.p,0,7);sc.fill()}}
+const top_=$('#top'),qs=$$('#q span');
+function scroll(){const vh=innerHeight,mid=vh*.55;let i=0;const R=secs.map(s=>s.e.getBoundingClientRect());R.forEach((r,k)=>{if(r.top<=mid)i=k});
+ const s=secs[i],n=secs[Math.min(i+1,secs.length-1)],u=cl((mid-R[i].top)/Math.max(1,R[i].height)),v=ss((u-.35)/.65);
+ depth=s.m===30?30*(1-ss((u-.8)/.2)):s.lt||n.lt||n===s?s.m:s.m+(n.m-s.m)*u;if(!i)depth=n.m*cl(-R[0].top/R[0].height);isLt=s.lt;
+ document.body.style.backgroundColor=`rgb(${s.c.map((c,k)=>Math.round(c+(n.c[k]-c)*v))})`;
+ $('#mk').textContent=Math.round(depth)+' m';$('#mk').style.top=depth/30*100+'%';
+ const gm=R.findIndex(r=>r.top<=vh/2&&r.bottom>vh/2);G.style.color=gm>=0&&secs[gm].lt?'#04222a':'#e9f3f1';G.style.opacity=secs[i].e.id==='end'||scrollY<vh*.35?0:1;
+ const y=scrollY;if(Math.abs(y-lastY)>3)top_.classList.toggle('up',y>lastY&&y>vh*.5);top_.classList.toggle('bg',y>vh*.8);
+ const qr=$('#q').getBoundingClientRect(),qp=still?1:cl((vh*.86-qr.top)/(vh*.62));qs.forEach((e,k)=>e.classList.toggle('on',qp>k/qs.length))}
+function tick(n){const t=n/1000;if($('#intro').style.display==='none'||n%2<1){scroll();water(t);robot(n);snow(t);lastY=scrollY}requestAnimationFrame(tick)}
+load();if(still){const f=()=>{scroll();water(0);robot(0);lastY=scrollY};addEventListener('scroll',f);addEventListener('resize',f);setInterval(f,1500);f()}else requestAnimationFrame(tick);
+{
+const spr=new Image;spr.src='img/r/litill.webp';
+// hermun
+const cv=document.getElementById('sim'),c=cv.getContext('2d');let W,H;
+const sz=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0)};
+const sro=new ResizeObserver(sz);sro.observe(cv);sz();
+let robotsOn=true,P=[],caught=0,bottom=0,bed=new Array(60).fill(0),t=0,simOn=false;
+const bots=[0,1,2].map(i=>({x:.3+i*.2,y:.66,tx:.5,zone:i}));
+const cur=document.getElementById('cur');
+const mC=document.getElementById('mC'),mB=document.getElementById('mB'),mP=document.getElementById('mP');
+function reset(){P=[];caught=0;bottom=0;bed.fill(0);upd()}
+function upd(){mC.textContent=caught;mB.textContent=bottom;const n=caught+bottom;mP.textContent=n?Math.round(caught/n*100)+'%':'–'}
+const setOn=v=>{robotsOn=v;document.getElementById('on').setAttribute('aria-pressed',v);document.getElementById('off').setAttribute('aria-pressed',!v);reset()};
+document.getElementById('on').addEventListener('click',()=>setOn(true));
+document.getElementById('off').addEventListener('click',()=>setOn(false));
+document.getElementById('rs').addEventListener('click',reset);
+new IntersectionObserver(e=>simOn=e[0].isIntersecting).observe(cv);
+const BW=()=>Math.max(92,Math.min(190,W*.125));
+const cageX=.3,cageW=.22,surf=.12,netB=.4,bedY=.9;
+function step(){
+ t++;const k=cur.value/10;
+ if(t%3==0)P.push({x:cageX-cageW/2+.03+Math.random()*(cageW-.06),y:netB,vy:.0016+Math.random()*.0012,s:1.8+Math.random()*2.6});
+ for(const p of P){p.y+=p.vy;p.x+=k*.0026*(1+(p.y-netB)*1.5)+Math.sin(t*.03+p.s*9)*.0004}
+ if(robotsOn){
+  for(const b of bots){
+   let best=null,bd=1e9;
+   for(const p of P){if(p.y>b.y+.04||p.x<0||p.x>1)continue;const z=Math.min(2,Math.floor(p.x*3/1.05));const d=Math.abs(p.x-b.x)+(b.y-p.y)*.6+(z==b.zone?0:.25);if(d<bd){bd=d;best=p}}
+   b.tx=best?best.x:.25+b.zone*.25;const ty=best?Math.min(.74,Math.max(.56,best.y+.06)):.66;
+   b.x+=Math.max(-.004,Math.min(.004,b.tx-b.x));b.y+=Math.max(-.002,Math.min(.002,ty-b.y));
+   for(const p of P){if(!p.d&&Math.abs((p.x-b.x)*W)<BW()*.42&&Math.abs((p.y-b.y)*H)<BW()*.15){p.d=1;caught++}}
+  }
+ }
+ for(const p of P){if(!p.d&&p.y>=bedY){p.d=1;if(p.x>=0&&p.x<1){bottom++;bed[Math.floor(p.x*bed.length)]+=1}}}
+ P=P.filter(p=>!p.d&&p.x<1.05);
+ if(t%10==0)upd();
+}
+function draw(){
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17788a');g.addColorStop(.5,'#0a4654');g.addColorStop(1,'#041c23');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#c5d6d7';c.fillRect(0,0,W,surf*H);c.fillStyle='rgba(255,255,255,.08)';c.fillRect(0,0,W,surf*H*.5);
+ // geislar
+ c.fillStyle='rgba(255,255,255,.035)';for(let i=0;i<5;i++){const x=(i*.23+.05)*W;c.beginPath();c.moveTo(x,surf*H);c.lineTo(x+40,surf*H);c.lineTo(x+140,H*.8);c.lineTo(x+60,H*.8);c.fill()}
+ // straumörvar
+ const k=cur.value/10;if(k>0){c.strokeStyle='rgba(159,227,227,.25)';c.lineWidth=2;for(let i=0;i<4;i++){const y=(.25+i*.16)*H,x=((t*k*1.5+i*130)%(W+120))-60;c.beginPath();c.moveTo(x,y);c.lineTo(x+40,y);c.lineTo(x+32,y-6);c.moveTo(x+40,y);c.lineTo(x+32,y+6);c.stroke()}}
+ // kví
+ const l=(cageX-cageW/2)*W,r=(cageX+cageW/2)*W;
+ c.strokeStyle='rgba(232,240,243,.55)';c.lineWidth=1;
+ for(let i=0;i<=8;i++){const x=l+(r-l)*i/8;c.beginPath();c.moveTo(x,surf*H);c.lineTo(l+(r-l)*(.15+.7*i/8),netB*H);c.stroke()}
+ for(let j=1;j<=4;j++){const y=surf*H+(netB-surf)*H*j/4,f=j/4*.15;c.beginPath();c.moveTo(l+(r-l)*f,y);c.lineTo(r-(r-l)*f,y);c.stroke()}
+ c.fillStyle='#04222a';c.fillRect(l-8,surf*H-6,r-l+16,9);c.fillStyle='#f6b912';c.fillRect(l-14,surf*H-9,10,10);c.fillRect(r+4,surf*H-9,10,10);
+ // fiskar
+ c.fillStyle='rgba(200,220,228,.55)';for(let i=0;i<7;i++){const fx_=l+(r-l)*(.22+.56*(((i*.37+t*.0015*(i%2?1:-1))%1+1)%1)),fy=(surf+.06+(i%4)*.055)*H;c.beginPath();c.ellipse(fx_,fy,9,3.5,0,0,7);c.fill()}
+ // botn
+ c.fillStyle='#2e281d';c.fillRect(0,bedY*H,W,H);
+ const bw=W/bed.length;c.fillStyle='#9a6a38';
+ for(let i=0;i<bed.length;i++){const h=Math.min(H*.18,bed[i]*1.1);c.fillRect(i*bw,bedY*H-h,bw+1,h)}
+ c.fillStyle='#4c402c';c.fillRect(0,bedY*H,W,3);
+ // agnir
+ c.fillStyle='#dca566';for(const p of P){c.beginPath();c.arc(p.x*W,p.y*H,p.s,0,7);c.fill()}
+ // róbótar
+ if(robotsOn&&spr.complete&&spr.naturalWidth)for(const b of bots){const w=BW(),x=b.x*W,y=b.y*H;b.dir=b.dir||-1;if(Math.abs(b.tx-b.x)>.02)b.dir=b.tx<b.x?-1:1;b.sc=(b.sc??b.dir)+(b.dir-(b.sc??b.dir))*.12;
+  c.save();c.translate(x,y+Math.sin(t*.04+b.zone)*3);c.scale(-b.sc||.01,1);c.drawImage(spr,-w/2,-w*.25,w,w/2);c.restore()}
+ c.fillStyle='rgba(232,240,243,.8)';c.font='600 19px BC,sans-serif';c.fillText('Hafsbotn',Math.max(18,W*.04),bedY*H+(1-bedY)*H*.62);c.fillStyle='#04222a';c.fillText('Sjókví',l,surf*H-20);
+}
+function loop(){if(simOn||!P.length){step();draw()}if(!still)requestAnimationFrame(loop)}
+if(still){for(let i=0;i<500;i++)step();draw();upd()}else loop();
+
+}
+}
+</script>
+<script>
+{
+const I=document.getElementById('intro'),V=document.getElementById('ivid'),cap=document.getElementById('icap'),bar=document.getElementById('ibar'),dim=document.getElementById('idim'),pb=document.getElementById('iplay');
+const VD=22,END=24.6;
+const caps=[
+ [.4,3.7,'<h1>SJÁVARVERÐIR</h1><small>Áttavitarnir · Garðaskóli</small>','c'],
+ [4.8,8.2,'<p>Í sjókvíaeldi fellur óétið fóður og úrgangur fiskanna niður í sjóinn…</p>'],
+ [8.4,10.9,'<p>…og safnast á botninn. Þar kæfir hann lífríkið og hafsbotninn eyðileggst.</p>'],
+ [11.1,13,'<p>Þetta er Sjávarvörður – sjálfvirkur neðansjávarróbót.</p>'],
+ [13.1,15,'<p>Hann sogar úrganginn inn um trektina og geymir hann í lokuðu safnhólfi.</p>'],
+ [15.2,17.4,'<p>Þrír róbótar vinna undir kvínni og grípa úrganginn áður en hann nær botninum.</p>'],
+ [17.6,19.8,'<p>Þegar safnhólfið fyllist synda þeir upp að tengistöðinni…</p>'],
+ [19.9,21.9,'<p>…eru hífðir upp á þurrt, tæmdir og hlaðnir.</p>'],
+ [22,END,'<h1>SJÁVARVERÐIR</h1><small>„Við viljum grípa vandann áður en hann nær botninum.“</small>','c']];
+let run=false,t=0,t0=0,key='';
+const sm=u=>u<0?0:u>1?1:u*u*(3-2*u);
+function frame(){if(!run)return;
+ t=V.ended||V.currentTime>=VD-.05?Math.max(VD,(performance.now()-t0)/1000):V.currentTime;
+ if(!V.ended&&V.currentTime<VD-.05)t0=performance.now()-V.currentTime*1000;
+ dim.style.opacity=Math.max(1-sm(t/.8),t>VD-.2?.55:0);
+ const c=caps.find(c=>t>=c[0]&&t<c[1]),k=c?c[2]:'';if(k!==key){key=k;cap.innerHTML=k;cap.className=c&&c[3]||''}
+ cap.style.opacity=c?Math.min(1,(t-c[0])/.45,c[1]==END?1:(c[1]-t)/.45):0;
+ bar.style.width=Math.min(100,t/END*100)+'%';
+ if(t>=END-.7&&!I.dataset.out){I.dataset.out=1;I.style.opacity=0}
+ if(t>=END){end();return}
+ requestAnimationFrame(frame)}
+function end(){run=false;V.pause();I.style.opacity=0;setTimeout(()=>{I.style.display='none';document.documentElement.style.overflow=''},700)}
+let srcP=null;
+function getSrc(){if(srcP)return srcP;const f=V.canPlayType('video/mp4')?'img/sjavarverdir.mp4':'img/sjavarverdir.webm';
+ srcP=fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>f);return srcP}
+function play(){I.style.display='block';I.style.opacity=1;delete I.dataset.out;pb.hidden=true;document.documentElement.style.overflow='hidden';key='';
+ cap.className='c';cap.innerHTML='<small>Hleður myndbandi…</small>';cap.style.opacity=1;
+ getSrc().then(u=>{if(I.style.display==='none')return;if(V.src!==u)V.src=u;try{V.currentTime=0}catch(e){}
+  const p=V.play();run=true;t0=performance.now();key='';requestAnimationFrame(frame);
+  if(p&&p.catch)p.catch(()=>{run=false;pb.hidden=false;cap.style.opacity=0;dim.style.opacity=.4})})}
+pb.addEventListener('click',play);
+document.getElementById('iskip').addEventListener('click',end);
+addEventListener('keydown',e=>{if(run&&e.key==='Escape')end()});
+document.getElementById('replay').addEventListener('click',play);
+V.addEventListener('error',()=>{if(run){run=false;pb.hidden=false;cap.style.opacity=0}});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)I.style.display='none';else play();
+}
+</script>
+</body>
+</html>
